@@ -79,7 +79,7 @@ el('erase').onclick=()=>{
  const saved=db.saved.filter(x=>x!==selectedLayout)
  try{localStorage.setItem('atelier2',JSON.stringify({...db,saved}))}
  catch{return alert('Suppression impossible. La disposition est conservée.')}
- db.saved=saved;selectedLayout=null
+ db.saved=saved;window.dispatchEvent(new Event('atelier-saved'));selectedLayout=null
  el('discard').close();options();mode.selectedIndex=0;mode.onchange()
  msg.textContent='Disposition supprimée. Tous tes livres sont conservés.'
 }

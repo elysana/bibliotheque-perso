@@ -43,7 +43,7 @@ main.searching{scroll-snap-type:none}
 
 @media(prefers-reduced-motion:no-preference){#s button[data-book-id]{transition:opacity .15s}}</style><link rel="stylesheet" href="atelier.css?v=15"><svg width="0" height="0" style="position:absolute"><filter id="wash" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".36" result="soft"/><feComponentTransfer><feFuncR type="linear" slope=".96" intercept=".045"/><feFuncG type="linear" slope=".95" intercept=".04"/><feFuncB type="linear" slope=".94" intercept=".03"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="lighten"/></filter></svg><header><div><small id=count aria-live="polite"></small><h1>Ma bibliothèque</h1></div><button class=green onclick="edit()">＋ Ajouter</button></header>
 <nav><input type=search placeholder="Titre, auteur, éditeur…" id=q oninput="highlightBooks(true)"><button onclick="step(-1)" aria-label=Précédent>←</button><button onclick="step(1)" aria-label=Suivant>→</button></nav>
-<aside><div class="arrangeBar"><select id=mode aria-label="Classement et dispositions"><option>Rangement libre</option><option>Par auteur</option><option>Par titre</option><option>Par éditeur</option><option>Par collection</option></select><button id=move>Réorganiser</button></div><button hidden class=green id=addDecor>＋ Ajouter un décor</button><button hidden id=removeDecor>Retirer le décor</button><button hidden id=endPlace>Placer à la fin</button><button hidden id=addUnit>＋ Ajouter un meuble</button><button id=save>Enregistrer la disposition</button><button hidden id=forget>Supprimer cette disposition</button></aside>
+<aside><div class="arrangeBar"><select id=mode aria-label="Classement et dispositions"><option>Rangement libre</option><option>Par auteur</option><option>Par titre</option><option>Par éditeur</option><option>Par collection</option></select><button id=move>Réorganiser</button></div><button hidden class=green id=addDecor>＋ Ajouter un décor</button><button hidden id=removeDecor>Retirer le décor</button><button hidden id=endPlace>Placer à la fin</button><button hidden id=addUnit>＋ Ajouter un meuble</button><button id=save>Enregistrer la disposition</button><button hidden id=forget>Supprimer cette disposition</button><button id="backupOpen">Sauvegarde</button><button id="syncOpen">Synchroniser</button></aside>
 <dialog id=discard><h2>Supprimer cette disposition ?</h2><p id=discardName></p><p>Tes livres et les autres dispositions seront conservés. Tu reviendras au rangement libre.</p><nav><button id=keep>Annuler</button><button id=erase>Supprimer</button></nav></dialog>
 <p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Démonstration · Sauvegarde sur ce navigateur uniquement<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer>
 <dialog id=unit><form id=unitForm><h2 id=unitHeading></h2>
@@ -74,7 +74,7 @@ let all=[...seed,...copies,...(old||books).filter(b=>old||b[0]!=='La Peste').map
 let db=JSON.parse(localStorage.getItem('atelier2')||'null')||{all,order:all.map(b=>b.id),widths:[360,300,434],saved:[]}
 for(let b of db.all)if(!b.palette&&coverOf(b)?.endsWith('.jpg')&&!b.cover){let im=new Image;im.onload=()=>{b.palette=dominant(im);draw()};im.src=coverOf(b)}
 let moving=false,pick=null
-function persist(){try{localStorage.setItem('atelier2',JSON.stringify(db))}catch{el('foot').textContent='Stockage plein. Modifications temporaires uniquement.'}}
+function persist(){try{localStorage.setItem('atelier2',JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{window.dispatchEvent(new Event('atelier-full'));el('foot').textContent='Stockage plein. Modifications temporaires uniquement.'}}
 function options(){mode.length=5;db.saved.forEach(x=>mode.add(new Option('♡ '+x.name)))}
 options()
 function view(){
@@ -294,16 +294,266 @@ if(!b){item.id=db.all.length;db.order.unshift(item.id);mode.selectedIndex=0;q.va
 if(!b||item.isbn!==b.isbn)delete item.checkedV8
 let map=faces(),prior=map[item.id];map[item.id]=el('face').value==='front'
 db.all[item.id]=item
-try{localStorage.setItem('atelier2',JSON.stringify(db))}catch{
+try{localStorage.setItem('atelier2',JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{
 map[item.id]=prior;if(b)db.all[item.id]=b;else{db.all.pop();db.order.shift()}
 return alert('Stockage local plein. La fiche reste ouverte. Essaie une image plus petite ou retire une photo.')}
 el('d').close();draw();if(item.pending)msg.textContent='Livre enregistré avec son ISBN. La recherche reprendra à la prochaine ouverture de sa fiche.'}
 if(b?.pending)lookup();else if(b)showBook(b)}
-</script><script src="meubles.js?v=16"></script><script src="atelier.js?v=12"></script><script>
+</script><script src="meubles.js?v=22"></script><script src="atelier.js?v=12"></script><script>
 draw()
 </script><dialog id=camera aria-labelledby=camTitle>
 <h2 id=camTitle></h2><video muted playsinline autoplay id=live hidden style="width:100%;max-height:42dvh;background:#222"></video>
 <p id=camStatus role=status></p>
 <nav><button id=cancelCam>Fermer</button><button id=retry>Réessayer</button><button class=green disabled id=snap>Capturer</button></nav>
 <label id=native class=file>Appareil photo du téléphone</label></dialog>
-<script src="isbn.js?v=8"></script><script src="camera.js"></script></html>
+<script src="isbn.js?v=8"></script><script src="camera.js"></script><dialog id="backupPanel" aria-labelledby="backupTitle">
+<h2 id="backupTitle">Sauvegarde</h2>
+<p id="backupInfo"></p>
+<p>Le fichier contient tes fiches, tes photos recadrées et tes rangements. Garde-le dans un dossier privé, hors du site public.</p>
+<button class="green" id="downloadCopy">Télécharger une copie</button>
+<hr style="border:0;border-top:1px solid #ccc9ba;margin:22px 0">
+<button id="chooseCopy">Restaurer une sauvegarde…</button>
+<input hidden id="backupFile" type="file" accept=".json,application/json">
+<p role="status" id="backupStatus"></p>
+<button id="applyCopy" class="green" hidden>Remplacer ma bibliothèque</button>
+<form method="dialog" style="margin-top:16px"><button>Fermer</button></form>
+</dialog>
+<script>
+;(()=>{
+const panel=el('backupPanel'),file=el('backupFile'),status=el('backupStatus'),apply=el('applyCopy')
+let pending=null,previous=null
+function pack(data){
+ return JSON.stringify({format:'bibliotheque-elysana',version:1,date:new Date().toISOString(),data})
+}
+function unpack(text){
+ const doc=JSON.parse(text,(key,value)=>{
+  if(['__proto__','prototype','constructor'].includes(key))throw Error()
+  return value
+ })
+ if(doc?.format!=='bibliotheque-elysana'||doc.version!==1||!Number.isFinite(Date.parse(doc.date)))throw Error()
+ const d=doc.data
+ const check=v=>{if(!v)throw Error()}
+ const record=v=>v&&typeof v==='object'&&!Array.isArray(v)
+ check(record(d)&&Array.isArray(d.all)&&Array.isArray(d.saved))
+ const ids=a=>Array.isArray(a)&&a.every(i=>Number.isSafeInteger(i)&&i>=0&&i<d.all.length)&&new Set(a).size===a.length
+ const layout=v=>{
+  check(record(v)&&Array.isArray(v.widths)&&v.widths.length>0&&v.widths.every(n=>[300,360,434].includes(n)))
+  for(const n of Object.values(v.places||{}))check(Number.isInteger(n)&&n>=0&&n<v.widths.length)
+  for(const k of ['places','labels','woods','faces'])if(v[k]!=null)check(typeof v[k]==='object')
+ }
+ layout(d);check(ids(d.order))
+ for(const [i,b] of d.all.entries()){
+  check(record(b)&&b.id===i&&typeof b.title==='string')
+  if(b.decor)check(Object.hasOwn(ornaments,b.decor))
+  for(const k of ['title','ed','co','author'])if(b[k]!=null)check(typeof b[k]==='string')
+  for(const u of [b.cover,b.spine])if(u)check(typeof u==='string'&&/^(data:image\/(jpeg|jpg|webp|png);base64,|https:\/\/|s\d+\.webp$|\d{13}\.jpg$)/i.test(u))
+ }
+ for(const v of d.saved){layout(v);check(ids(v.ids)&&typeof v.name==='string')}
+ return doc
+}
+function countBooks(d){return d.order.filter(i=>!d.all[i].decor).length}
+function download(data){
+ const content=pack(data)
+ unpack(content)
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([content],{type:'application/json'}))
+ link.download='Bibliotheque-'+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json'
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+window.libraryBackup={pack,unpack,download,countBooks};function reset(){pending=null;apply.hidden=true;status.textContent='';file.value=''}
+el('backupOpen').onclick=()=>{
+ reset();el('backupInfo').textContent=countBooks(db)+' livres · '+db.saved.length+' dispositions enregistrées'
+ panel.showModal()
+}
+el('downloadCopy').onclick=()=>{
+ try{download(db);status.textContent='Téléchargement demandé. Vérifie ton dossier Téléchargements.'}
+ catch{status.textContent='Impossible de préparer la copie. Tes données sont intactes.'}
+}
+el('chooseCopy').onclick=()=>{reset();file.click()}
+file.onchange=async()=>{
+ const f=file.files[0];if(!f)return
+ try{
+  const doc=unpack(await f.text())
+  if(file.files[0]!==f)return
+  pending=doc.data;previous=localStorage.getItem('atelier2')
+  status.textContent='Copie du '+new Date(doc.date).toLocaleString('fr-FR')+' · '+countBooks(pending)+' livres. La restauration remplacera les données de ce navigateur. Une copie de la version actuelle sera téléchargée avant remplacement.'
+  apply.hidden=false
+ }catch{reset();status.textContent='Fichier invalide ou incompatible. Aucun changement.'}
+}
+apply.onclick=()=>{
+ if(!pending)return
+ if(localStorage.getItem('atelier2')!==previous){reset();status.textContent='La bibliothèque a changé. Recharge la page avant de réessayer.';return}
+ try{
+  download(db)
+  localStorage.setItem('atelier2',JSON.stringify(pending))
+ }catch{status.textContent='Restauration impossible. Vérifie l’espace disponible. La bibliothèque actuelle est conservée.';return}
+ location.reload()
+}
+})()
+</script><dialog id="syncPanel" aria-labelledby="syncTitle">
+<h2 id="syncTitle">Synchronisation</h2>
+<p>Compte elysana · dépôt privé bibliotheque-perso-data</p>
+<p id="syncInfo" aria-live="polite"></p>
+<div id="syncLogin">
+<label>Clé GitHub limitée au dépôt privé
+<input id="syncSecret" type="password" autocomplete="off" spellcheck="false"></label>
+<p>La clé reste dans cet onglet jusqu’à sa fermeture ou son actualisation. Utilise uniquement ton appareil personnel.</p>
+<button id="syncStart" class="green">Activer la synchronisation</button>
+</div>
+<div id="syncControls" hidden>
+<button id="syncNow" class="green">Synchroniser maintenant</button>
+<button id="syncStop">Déconnecter</button>
+</div>
+<p>En cas de conflit, sauvegarde les deux versions avant de choisir celle à conserver.</p>
+<div id="syncConflict" hidden>
+<button id="syncLocalCopy">Télécharger la copie locale</button>
+<button id="syncRemoteCopy">Télécharger la copie distante</button>
+<button id="syncPull">Garder la version distante</button>
+<button id="syncPush">Garder la version locale</button>
+</div>
+<form method="dialog" style="margin-top:16px"><button>Fermer</button></form>
+</dialog>
+<script>
+;(()=>{
+const panel=el('syncPanel'),secret=el('syncSecret'),open=el('syncOpen')
+const base='https://api.github.com/repos/elysana/bibliotheque-perso-data'
+const file='bibliotheque-v1.json',key='atelier2',stamp='elysana.sync.v1'
+let auth='',busy=false,timer,conflict=null,epoch=0,stale=false,blocked=false
+function state(title,detail){
+ open.textContent=title
+ el('syncInfo').textContent=detail
+ el('syncLogin').hidden=!!auth
+ el('syncControls').hidden=!auth
+ el('syncConflict').hidden=!conflict
+}
+const read=()=>localStorage.getItem(key)
+function plan(last,hash,sha){
+ if(!sha)return last?'missing':'create'
+ if(!last)return 'compare'
+ if(last.sha===sha)return last.hash===hash?'same':'push'
+ return last.hash===hash?'pull':'compare'
+}
+async function digest(text){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+ return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')
+}
+function encode(text){
+ const bytes=new TextEncoder().encode(text)
+ let raw=''
+ for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384))
+ return btoa(raw)
+}
+async function api(path,body){
+ if(!auth)throw Error('Connexion requise.')
+ const r=await fetch(base+path,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+auth,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)})
+ if(!r.ok)throw Error(({401:'Clé expirée ou incorrecte.',403:'Autorisation insuffisante ou limite GitHub atteinte.',404:'Dépôt privé ou branche main inaccessible.',409:'Nouvelle modification distante. Relance la synchronisation.',422:'GitHub a refusé la mise à jour.'})[r.status]||'GitHub indisponible.')
+ return r.json()
+}
+function pause(){return moving||[...document.querySelectorAll('dialog[open]')].some(d=>d!==panel)}
+function schedule(){
+ if(!auth||blocked||conflict||stale)return
+ clearTimeout(timer)
+ state('En attente','Modifications enregistrées sur cet appareil.')
+ timer=setTimeout(()=>run(),2200)
+}
+function saved(){schedule()}
+function savedFailed(){
+ blocked=true
+ state('Stockage plein','Synchronisation suspendue. Télécharge une sauvegarde avant de quitter.')
+}
+window.addEventListener('atelier-saved',saved)
+window.addEventListener('atelier-full',savedFailed)
+window.addEventListener('storage',e=>{
+ if(e.key===key||e.key===null){
+  stale=true;state('Actualiser','Une autre fenêtre a modifié la bibliothèque. Recharge la page.')
+ }
+})
+async function run(choice=''){
+ if(!auth||busy||stale||blocked||(!choice&&conflict)||pause())return
+ if(!navigator.onLine){state('Hors connexion','Reprise automatique au retour du réseau.');return}
+ busy=true
+ const session=epoch
+ clearTimeout(timer)
+ state('Synchronisation…','Vérification des deux versions…')
+ try{
+  const local=read(),last=JSON.parse(localStorage.getItem(stamp)||'null')
+  if(!local)throw Error('Aucune sauvegarde locale disponible.')
+  const data=JSON.parse(local),hash=await digest(local)
+  const guard=()=>{
+   if(session!==epoch||stale||blocked||pause()||read()!==local)throw Error('Changement local en cours. Réessaye après la modification.')
+  }
+  guard()
+  const repo=await api('')
+  if(repo.private!==true||repo.full_name.toLowerCase()!=='elysana/bibliotheque-perso-data')throw Error('Envoi bloqué. Vérifie que le dépôt est privé.')
+  guard()
+  const files=await api('/contents?ref=main')
+  if(!Array.isArray(files)||files.length>=1000)throw Error('Liste distante inaccessible.')
+  let sha=files.find(v=>v.name===file)?.sha
+  guard()
+  let action=plan(last,hash,sha)
+  if(choice){
+   if(!conflict||conflict.sha!==sha||conflict.hash!==hash){conflict=null;throw Error('Une version a changé. Relance la comparaison.')}
+   action=choice
+  }
+  if(action==='missing')throw Error('Copie distante introuvable. Aucun envoi effectué.')
+  let finalHash=hash
+  if(action==='pull'||action==='compare'){
+   const blob=await api('/git/blobs/'+sha)
+   if(blob.sha!==sha||blob.encoding!=='base64')throw Error('Lecture distante impossible.')
+   const text=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(blob.content),c=>c.charCodeAt(0)))
+   const remote=window.libraryBackup.unpack(text).data
+   const raw=JSON.stringify(remote)
+   const remoteHash=await digest(raw)
+   guard()
+   if(remoteHash!==hash&&action==='compare'){
+    conflict={remote,data,sha,hash}
+    state('Comparer','Deux versions différentes. Sur cet appareil : '+libraryBackup.countBooks(data)+' livres. Sur GitHub : '+libraryBackup.countBooks(remote)+' livres. Aucune version écrasée.')
+    return
+   }
+   if(remoteHash!==hash){
+    if(choice)libraryBackup.download(data)
+    localStorage.setItem(key,raw)
+    db=remote;dosCache.clear();options();mode.selectedIndex=0;pick=null;draw()
+    finalHash=remoteHash
+   }
+  }else if(action==='push'||action==='create'){
+   const packed=libraryBackup.pack(data)
+   libraryBackup.unpack(packed)
+   if(action==='create'&&!confirm('Créer la première copie dans bibliotheque-perso-data avec les livres de cet appareil, les photos et les rangements ?')){disconnect();return}
+   if(choice)libraryBackup.download(conflict.remote)
+   guard()
+   const result=await api('/contents/'+file,{message:'Synchronisation de la bibliothèque',branch:'main',content:encode(packed),...(sha?{sha}:{})})
+   sha=result.content.sha
+  }
+  if(session!==epoch)return
+  localStorage.setItem(stamp,JSON.stringify({sha,hash:finalHash}))
+  conflict=null
+  if(read()!==local&&finalHash===hash){schedule();return}
+  state('Synchronisé','Dernière vérification à '+new Date().toLocaleTimeString('fr-FR')+'.')
+ }catch(e){
+  if(session===epoch&&!blocked&&!stale)state('À vérifier',e instanceof TypeError?'Connexion impossible. Vérifie le réseau et les données.':e.message)
+ }finally{busy=false}
+}
+function disconnect(){
+ epoch++;auth='';conflict=null;clearTimeout(timer);secret.value=''
+ state('Synchroniser','Synchronisation désactivée. Les données restent sur cet appareil.')
+}
+open.onclick=()=>panel.showModal()
+panel.onclose=()=>{secret.value=''}
+el('syncStart').onclick=()=>{
+ if(!/^github_pat_[A-Za-z0-9_]+$/.test(secret.value.trim())){secret.value='';state('Synchroniser','Utilise une clé GitHub à permissions limitées.');return}
+ if(busy||blocked||stale)return
+ auth=secret.value.trim();secret.value='';run()
+}
+el('syncStop').onclick=disconnect
+el('syncNow').onclick=()=>{if(!busy){conflict=null;run()}}
+el('syncLocalCopy').onclick=()=>libraryBackup.download(conflict.data)
+el('syncRemoteCopy').onclick=()=>libraryBackup.download(conflict.remote)
+el('syncPush').onclick=()=>{if(confirm('Remplacer la copie GitHub par la copie locale ?'))run('push')}
+el('syncPull').onclick=()=>{if(confirm('Remplacer la copie locale par la copie GitHub ?'))run('pull')}
+window.addEventListener('online',()=>run())
+window.addEventListener('focus',()=>run())
+setInterval(()=>{if(!document.hidden)run()},60000)
+state('Synchroniser','Après connexion, les changements sont envoyés automatiquement. Vérification toutes les minutes quand cet onglet est visible.')
+})()
+</script></html>
