@@ -44,7 +44,7 @@ function decorateUnit(art,i,blocks){
  const x=settings(),name=x.labels?.[i]
  art.style.setProperty('--toneWood',woods[x.woods?.[i]]||'none')
  let wood=document.createElement('div');wood.className='frameWood';art.append(wood)
- if(!moving&&(!name||q.value))return
+ if(!moving&&!name)return
  let sign=document.createElement(moving?'button':'div')
  sign.className='sign'
  sign.textContent=moving&&pick!==null?'Placer ici':name||(moving?'Meuble '+(i+1)+' ✎':'')

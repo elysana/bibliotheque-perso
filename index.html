@@ -36,8 +36,11 @@ legend{font:18px Georgia;padding-right:10px}
 fieldset canvas{display:block;max-height:180px;max-width:100%;margin:6px auto}
 #d input[type=range]{padding:0;accent-color:#324e42}
 #d select{max-width:100%;margin:10px 0}#d h2{margin-top:0}
-</style><link rel="stylesheet" href="atelier.css?v=15"><svg width="0" height="0" style="position:absolute"><filter id="wash" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".36" result="soft"/><feComponentTransfer><feFuncR type="linear" slope=".96" intercept=".045"/><feFuncG type="linear" slope=".95" intercept=".04"/><feFuncB type="linear" slope=".94" intercept=".03"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="lighten"/></filter></svg><header><div><small id=count></small><h1>Ma bibliothèque</h1></div><button class=green onclick="edit()">＋ Ajouter</button></header>
-<nav><input type=search placeholder="Titre, auteur, éditeur…" id=q oninput="draw()"><button onclick="step(-1)" aria-label=Précédent>←</button><button onclick="step(1)" aria-label=Suivant>→</button></nav>
+main.searching{scroll-snap-type:none}
+#s button[data-book-id].dimmed{opacity:.24}
+#s button[data-book-id].hit{outline:2px solid #fff9df;outline-offset:1px;z-index:2;box-shadow:0 0 0 4px #264535}
+@media(prefers-reduced-motion:no-preference){#s button[data-book-id]{transition:opacity .15s}}</style><link rel="stylesheet" href="atelier.css?v=15"><svg width="0" height="0" style="position:absolute"><filter id="wash" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".36" result="soft"/><feComponentTransfer><feFuncR type="linear" slope=".96" intercept=".045"/><feFuncG type="linear" slope=".95" intercept=".04"/><feFuncB type="linear" slope=".94" intercept=".03"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="lighten"/></filter></svg><header><div><small id=count aria-live="polite"></small><h1>Ma bibliothèque</h1></div><button class=green onclick="edit()">＋ Ajouter</button></header>
+<nav><input type=search placeholder="Titre, auteur, éditeur…" id=q oninput="highlightBooks(true)"><button onclick="step(-1)" aria-label=Précédent>←</button><button onclick="step(1)" aria-label=Suivant>→</button></nav>
 <aside><div class="arrangeBar"><select id=mode aria-label="Classement et dispositions"><option>Rangement libre</option><option>Par auteur</option><option>Par titre</option><option>Par éditeur</option><option>Par collection</option></select><button id=move>Réorganiser</button></div><button hidden class=green id=addDecor>＋ Ajouter un décor</button><button hidden id=removeDecor>Retirer le décor</button><button hidden id=endPlace>Placer à la fin</button><button hidden id=addUnit>＋ Ajouter un meuble</button><button id=save>Enregistrer la disposition</button><button hidden id=forget>Supprimer cette disposition</button></aside>
 <dialog id=discard><h2>Supprimer cette disposition ?</h2><p id=discardName></p><p>Tes livres et les autres dispositions seront conservés. Tu reviendras au rangement libre.</p><nav><button id=keep>Annuler</button><button id=erase>Supprimer</button></nav></dialog>
 <p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Démonstration · Sauvegarde sur ce navigateur uniquement<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer>
@@ -82,23 +85,47 @@ el('move').onclick=()=>{if(!moving&&mode.selectedIndex){if(!confirm('Utiliser ce
 function coverOf(b){return b.cover||(b.hideCover?'':['0420','0024','8228','0789'].some(x=>b.isbn==='978207036'+x)?b.isbn+'.jpg':'')}
 function faces(){let i=mode.selectedIndex;return (db.saved[i-5]||(!i?db:((db.sortViews??={})[i]??={}))).faces??={}}
 function src(b){return faces()[b.id]?coverOf(b):b.spine}
+let searchTimer
+function searchText(x){
+ return String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oe').trim()
+}
+function highlightBooks(navigate){
+ const term=moving?'':searchText(q.value), hits=[]
+ const buttons=s.querySelectorAll('button[data-book-id]')
+ s.classList.toggle('searching',!!term)
+ for(const button of buttons){
+  const b=db.all[button.dataset.bookId]
+  const found=!!term&&[b.title,b.author,b.ed,b.co,b.edition,b.isbn].some(v=>searchText(v).includes(term))
+  button.classList.toggle('dimmed',!!term&&!found)
+  button.classList.toggle('hit',found)
+  if(found)hits.push(button)
+ }
+ const n=term?hits.length:buttons.length
+ el('count').textContent=term&&!n?'AUCUN RÉSULTAT':n+' LIVRE'+(n===1?'':'S')
+ if(!navigate)return
+ clearTimeout(searchTimer)
+ if(hits.length)searchTimer=setTimeout(()=>{
+  const first=s.querySelector('button.hit')
+  if(first)first.scrollIntoView({block:'center',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ },230)
+}
 function draw(){
-let {ids,widths}=view(),list=ids.map(i=>db.all[i]).filter(b=>!(q.value&&b.decor)).filter(b=>[b.title,b.author,b.ed,b.co,b.isbn].join(' ').toLowerCase().includes(q.value.toLowerCase()))
+let {ids,widths}=view(),list=ids.map(i=>db.all[i])
 el('forget').hidden=moving||mode.selectedIndex<5
 el('move').closest('aside').classList.toggle('arranging',moving)
 el('addUnit').hidden=!moving
-s.style.paddingTop=moving||(!q.value&&Object.values(settings().labels||{}).some(Boolean))?'59px':'14px'
+s.style.paddingTop=moving||(Object.values(settings().labels||{}).some(Boolean))?'59px':'14px'
 el('addDecor').hidden=!moving;el('removeDecor').hidden=!moving||!db.all[pick]?.decor;el('endPlace').hidden=!moving||pick===null
 let total=list.filter(b=>!b.decor).length
 el('count').textContent=total+' LIVRE'+(total===1?'':'S');s.replaceChildren();moves.replaceChildren();q.disabled=moving;el('move').textContent=moving?'Terminer':'Réorganiser';msg.textContent=moving?(pick===null?'Touche un écriteau pour modifier le meuble, ou un livre pour le déplacer.':'Touche « Placer ici » au-dessus du meuble ou choisis un livre devant lequel placer ta sélection.'):''
 if(!list.length){s.textContent='Aucun résultat';return}
 let blocks=[],k=0
-while(list.length||(!q.value&&k<widths.length)){
+while(list.length||(k<widths.length)){
 let kit=({360:80,300:50,434:120})[widths[k]]||80,size=kit*3,rows=[]
 for(let j=0;j<4;j++){
 let row=[],used=0,limit=size-20
 while(list.length){
-if(!q.value&&settings().places?.[list[0].id]>k)break
+if(settings().places?.[list[0].id]>k)break
 let b=list[0],i=b.id,H=[142,124,129,135,128,134,128,114,99][i]||112+i*7%27,W=b.spine?([21,13,21,16,27,23,22,14,25][i]||24):src(b)?Math.round(H*.6):19+i*3%12
 if(b.height>0)H=Math.min(142,Math.max(52,Math.round(b.height*5.4)))
 if(!faces()[i]&&b.depth>0)W=Math.min(95,Math.max(8,Math.round(b.depth*5.4)))
@@ -108,7 +135,7 @@ if(b.decor)[,W,H]=ornaments[b.decor];if(used+W>limit)break
 row.push({b,H,W});list.shift();used+=W
 }rows.push(row)}
 blocks.push({size,rows,kit});k++}
-if(!mode.selectedIndex&&!q.value&&widths.length<blocks.length){
+if(!mode.selectedIndex&&widths.length<blocks.length){
  while(widths.length<blocks.length)widths.push(360)
  persist()
  msg.textContent='Un meuble de 80 cm a été ajouté. Sa largeur se règle dans Réorganiser.'
@@ -126,9 +153,9 @@ let bt=document.createElement('button');bt.title=b.title;bt.ariaLabel=b.title;bt
 if(b.decor){bt.classList.add('ornament');bt.innerHTML=ornaments[b.decor][3];bt.disabled=!moving}
 else if(src(b)){let im=new Image;if(b.spine&&!faces()[b.id])renderSpine(bt,im,b);else if(b.cover?.startsWith('data:image/'))renderSpine(bt,im,b,true);else bt.classList.add('paper');im.onerror=()=>letter(bt,b,W,H);im.src=src(b);im.alt=b.title;bt.append(im)}
 else {bt.classList.add('paper');letter(bt,b,W,H)}
-if(b.id===pick)bt.classList.add('picked')
+if(!b.decor)bt.dataset.bookId=b.id; if(b.id===pick)bt.classList.add('picked')
 bt.onclick=()=>{if(!moving)return edit(b);if(pick===null)pick=b.id;else if(pick===b.id)pick=null;else return placeAt(blocks,idx,b.id);draw()};section.append(bt)}
-})})}
+})});highlightBooks(false)}
 const shades={
  'Ivoire':'#ede3ce','Ocre':'#cfa64d','Terre cuite':'#bd714f','Grenat':'#823746',
  'Sauge':'#87977b','Bleu grisé':'#6089a8','Lavande':'#a48ab4','Encre':'#30343e'
@@ -247,7 +274,7 @@ map[item.id]=prior;if(b)db.all[item.id]=b;else{db.all.pop();db.order.shift()}
 return alert('Stockage local plein. La fiche reste ouverte. Essaie une image plus petite ou retire une photo.')}
 el('d').close();draw();if(item.pending)msg.textContent='Livre enregistré avec son ISBN. La recherche reprendra à la prochaine ouverture de sa fiche.'}
 if(b?.pending)lookup();else if(b)showBook(b)}
-</script><script src="meubles.js?v=14"></script><script src="atelier.js?v=12"></script><script>
+</script><script src="meubles.js?v=16"></script><script src="atelier.js?v=12"></script><script>
 draw()
 </script><dialog id=camera aria-labelledby=camTitle>
 <h2 id=camTitle></h2><video muted playsinline autoplay id=live hidden style="width:100%;max-height:42dvh;background:#222"></video>
