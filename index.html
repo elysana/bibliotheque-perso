@@ -37,6 +37,7 @@ fieldset canvas{display:block;max-height:180px;max-width:100%;margin:6px auto}
 #d input[type=range]{padding:0;accent-color:#324e42}
 #d select{max-width:100%;margin:10px 0}#d h2{margin-top:0}
 main.searching{scroll-snap-type:none}
+#s button[data-book-id].paper::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 1px #000}
 #s button[data-book-id].dimmed{opacity:.24}
 #s button[data-book-id].hit{z-index:2;box-shadow:0 0 0 1px #264535}
 @media(prefers-reduced-motion:no-preference){#s button[data-book-id]{transition:opacity .15s}}</style><link rel="stylesheet" href="atelier.css?v=15"><svg width="0" height="0" style="position:absolute"><filter id="wash" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".36" result="soft"/><feComponentTransfer><feFuncR type="linear" slope=".96" intercept=".045"/><feFuncG type="linear" slope=".95" intercept=".04"/><feFuncB type="linear" slope=".94" intercept=".03"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="lighten"/></filter></svg><header><div><small id=count aria-live="polite"></small><h1>Ma bibliothèque</h1></div><button class=green onclick="edit()">＋ Ajouter</button></header>
