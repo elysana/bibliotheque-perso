@@ -20,9 +20,9 @@ function illustrerDos(source,graine=1) {
    val=mix(val,paper,.053)
    val=mix(val,paper,light*.51)
    val=mix(val,21,shade*.34)
-   out[i+c]=mix(val,[23,19,17][c],ink*.98)
+   out[i+c]=val // Contour commun dessiné sur le livre
   }
-  out[i+3]*=clamp((d+.5/k)*k)
+
  }
  return {data:out,width:w,height:h}
 }
