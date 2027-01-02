@@ -1,4 +1,4 @@
-const CACHE='rayons-v28-1'
+const CACHE='rayons-v0.29-1'
 const root=new URL('./',self.location.href)
 const files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','atelier.css?v=15','Dos-A1.js','rayons-a1.js?v=14','camera.js','scan.js','grain.svg','cat.webp','back.webp','edge.webp','wood.webp','fond-80.webp',...Array.from({length:9},(_,i)=>'s'+i+'.webp'),...['0420','0024','8228','0789'].map(n=>'978207036'+n+'.jpg')]
 const urls=files.map(x=>new URL(x,root).href)

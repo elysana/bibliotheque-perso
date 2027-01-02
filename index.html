@@ -97,7 +97,7 @@ main.searching{scroll-snap-type:none}
 <p>Installe depuis le navigateur qui contient tes livres. Un autre navigateur ou un nouvel appareil a son propre stockage. Restaure ta copie privée ou synchronise avant de commencer.</p>
 <p>Une fois la préparation terminée, les fiches et les photos enregistrées restent consultables hors connexion. Les couvertures distantes, la recherche en ligne et la synchronisation nécessitent une connexion.</p>
 </dialog><p id="toast28" role="status"></p><dialog id=discard><h2>Supprimer cette disposition ?</h2><p id=discardName></p><p>Tes livres et les autres dispositions seront conservés. Tu reviendras au rangement libre.</p><nav><button id=keep>Annuler</button><button id=erase>Supprimer</button></nav></dialog>
-<p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Version 28 · Sauvegarde sur cet appareil<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer><div id="bar28"><span id="offBadge28"></span><button id="how28">Installation et hors connexion</button></div>
+<p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Version 0.29 · Sauvegarde sur cet appareil<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer><div id="bar28"><span id="offBadge28"></span><button id="how28">Installation et hors connexion</button></div>
 <dialog id=unit><form id=unitForm><h2 id=unitHeading></h2>
 <label>Écriteau facultatif<input id=unitName maxlength=30 placeholder="Typographie"></label>
 <label>Largeur<select id=unitWidth><option value=300>Étroite · 50 cm</option><option value=360>Classique · 80 cm</option><option value=434>Large · 120 cm</option></select></label>
@@ -1244,8 +1244,8 @@ el('shot').onchange=async e=>{
 ;(()=>{
 const panel=el('backupPanel'),file=el('backupFile'),status=el('backupStatus'),apply=el('applyCopy')
 let pending=null,previous=null
-function pack(data){
- return JSON.stringify({format:'bibliotheque-elysana',version:1,date:new Date().toISOString(),data})
+function pack(data,indent){
+ return JSON.stringify({format:'bibliotheque-elysana',version:1,date:new Date().toISOString(),data},null,indent)
 }
 function unpack(text){
  const doc=JSON.parse(text,(key,value)=>{
@@ -1282,7 +1282,7 @@ function unpack(text){
 }
 function countBooks(d){return d.all.filter(real28).length}
 function download(data){
- const content=pack(data)
+ const content=pack(data,2)
  unpack(content)
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([content],{type:'application/json'}))
@@ -1361,7 +1361,7 @@ function reset(){
  ticket++;pending=null;apply.hidden=cancel.hidden=true;status.textContent='';file.value='';preview.replaceChildren()
 }
 function info(){
- el('backupInfo').textContent=describe(db)+' · '+(new Blob([pack(db)]).size/1048576).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Mo'
+ el('backupInfo').textContent=describe(db)+' · '+(new Blob([pack(db,2)]).size/1048576).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Mo'
 }
 function offer(doc){
  ok25()
