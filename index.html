@@ -54,7 +54,7 @@ main.searching{scroll-snap-type:none}
 <nav><input type=search placeholder="Titre, auteur, éditeur…" id=q oninput="highlightBooks(true)"><button onclick="step(-1)" aria-label=Précédent>←</button><button onclick="step(1)" aria-label=Suivant>→</button></nav>
 <aside><div class="arrangeBar"><select id=mode aria-label="Classement et dispositions"><option>Rangement libre</option><option>Par auteur</option><option>Par titre</option><option>Par éditeur</option><option>Par collection</option></select><button id=move>Réorganiser</button></div><button hidden class=green id=addDecor>＋ Ajouter un décor</button><button hidden id=removeDecor>Retirer le décor</button><button hidden id=endPlace>Placer à la fin</button><button hidden id=addUnit>＋ Ajouter un meuble</button><button id=save>Enregistrer la disposition</button><button hidden id=forget>Supprimer cette disposition</button><button id="backupOpen">Sauvegarde</button><button id="syncOpen">Synchroniser</button></aside>
 <dialog id=discard><h2>Supprimer cette disposition ?</h2><p id=discardName></p><p>Tes livres et les autres dispositions seront conservés. Tu reviendras au rangement libre.</p><nav><button id=keep>Annuler</button><button id=erase>Supprimer</button></nav></dialog>
-<p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Version 23.1 · Sauvegarde sur cet appareil<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer>
+<p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Version 24 · Sauvegarde sur cet appareil<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer>
 <dialog id=unit><form id=unitForm><h2 id=unitHeading></h2>
 <label>Écriteau facultatif<input id=unitName maxlength=30 placeholder="Typographie"></label>
 <label>Largeur<select id=unitWidth><option value=300>Étroite · 50 cm</option><option value=360>Classique · 80 cm</option><option value=434>Large · 120 cm</option></select></label>
@@ -62,12 +62,28 @@ main.searching{scroll-snap-type:none}
 <nav><button type=button onclick="this.closest('dialog').close()">Annuler</button><button class=green>Valider</button></nav></form></dialog>
 <dialog id=layout><form id=layoutForm><h2>Enregistrer la disposition</h2><label>Nom<input required id=layoutName maxlength=55></label><nav><button type=button onclick="this.closest('dialog').close()">Annuler</button><button class=green>Enregistrer</button></nav></form></dialog>
 <dialog id=catalog><h2>Ajouter un décor</h2><div id=choices></div><p>Choisis un décor, puis touche le livre devant lequel le poser.</p><button onclick="this.closest('dialog').close()">Annuler</button></dialog>
-<dialog id=d><div id=details hidden><nav><button id=modify>Modifier la fiche</button><button onclick="this.closest('dialog').close()">Fermer</button></nav><div id=jacket></div><small hidden id=jacketSource></small><h2 id=bookTitle></h2><div id=byline></div><div id=publisher></div><h3>Synopsis</h3><p id=story></p></div><form id=f><h2 id=h></h2><label>ISBN<input id=isbn placeholder="10 ou 13 chiffres" inputmode="text" enterkeyhint="search" autocomplete=off></label>
+<style>#choice24,#d{box-sizing:border-box;width:min(460px,94vw);max-height:90dvh;overscroll-behavior:contain}
+#choice24 h2{margin:0 0 22px;font:normal 28px/1.1 Georgia}
+#choice24 h3{margin:5px 0;font:normal 23px/1.15 Georgia}
+#choice24 small{font-size:10px;letter-spacing:.13em;color:#4a665a}
+#choice24 p,#hint24 p{margin:5px 0 10px;line-height:1.45;font-size:14px}
+#choice24 button{display:block;width:100%;margin:10px 0 0;white-space:normal}
+#choice24 .candidate24,#hint24,#catalog24{background:#edf0e7;border-radius:12px;padding:15px;margin:12px 0;line-height:1.45;overflow-wrap:anywhere}
+#choice24 .candidate24 strong,#catalog24{color:#75451f;font-size:14px}
+#catalog24{background:#f7e9d8}
+#choice24,#data24{overflow-wrap:anywhere}
+#choice24 dl,#data24:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;gap:6px 16px;font-size:14px;line-height:1.4;margin:16px 0;border-top:1px solid #ccc9ba;padding-top:13px;font-variant-numeric:tabular-nums}
+#choice24 dd,#data24 dd{margin:0}
+#choice24 dt,#data24 dt{color:#556452}
+#quick24:not([hidden]){display:block;margin:10px auto 16px;font-size:14px}
+#hint24 button{font-size:14px}
+#d .file{vertical-align:middle}
+@media(max-width:500px){#choice24,#d{padding:18px}#d button,#d .file{font-size:14px}#d nav{gap:6px}#choice24 dl,#data24:not([hidden]){gap:5px 9px;font-size:13px}}</style><dialog id="choice24" aria-labelledby="choiceHeading24"><h2 id="choiceHeading24"></h2><div id="choices24"></div></dialog><dialog id=d><div id=details hidden><nav><button id=modify>Modifier la fiche</button><button onclick="this.closest('dialog').close()">Fermer</button></nav><div id=jacket></div><small hidden id=jacketSource></small><h2 id=bookTitle></h2><div id=byline></div><div id=publisher></div><dl hidden id=data24></dl><button type=button id=quick24 hidden>Compléter par ISBN</button><h3>Synopsis</h3><p id=story></p></div><form id=f><h2 id=h></h2><label>ISBN<input id=isbn placeholder="10 ou 13 chiffres" inputmode="text" enterkeyhint="search" autocomplete=off></label>
 <nav><button type=button class=green id=find>Rechercher</button></nav><label class=file>Photographier l’ISBN<input type=file accept="image/*" id=shot capture=environment></label><label class=file>Importer une photo<input type=file accept="image/*" id=album ></label><p style="font-size:13px;line-height:1.45">Cadre le code-barres ou la ligne ISBN de près. La photo reste sur ton appareil. Seul le numéro est envoyé à la BnF, Open Library et Google Books pour la recherche. Tu peux aussi saisir seulement l’ISBN et enregistrer sans titre.</p>
-<p role=status id=notice></p><img id=pic alt="Couverture proposée"><small hidden id=picSource></small><button type=button hidden id=betterCover>Rechercher la couverture</button><label>Titre<input id=t placeholder="Automatique avec un ISBN"></label><label>Auteur<input id=a></label><label>Maison d’édition<input id=ed placeholder="Gallimard"></label><label>Collection<input id=co></label><label>Année<input id=year></label><label>Version du livre (facultatif)<input id=edition placeholder="2ᵉ édition, édition illustrée…"></label>
+<p role=status id=notice></p><div id=catalog24 hidden role=status></div><div id=hint24 hidden role=status></div><img id=pic alt="Couverture proposée"><small hidden id=picSource></small><button type=button hidden id=betterCover>Rechercher la couverture</button><label>Titre<input id=t placeholder="Automatique avec un ISBN"></label><label>Auteur<input id=a></label><label>Maison d’édition<input id=ed placeholder="Gallimard"></label><label>Collection<input id=co></label><label>Année<input id=year></label><label>Version du livre (facultatif)<input id=edition placeholder="2ᵉ édition, édition illustrée…"></label>
 <label>Synopsis<textarea id=summary rows=4></textarea></label>Dimensions en cm<nav><label>Hauteur<input id=height type=number min=0.01 step=any></label><label>Largeur<input id=width type=number min=0.01 step=any></label><label>Épaisseur<input id=depth type=number min=0.01 step=any></label></nav>
 <fieldset><legend>Présentation</legend><label>Dans cette disposition <select id=face><option value=back>De dos</option><option value=front>De face</option></select></label>
-<div class=shadeRow>Couleur du dos <span id=shadeChip></span><b id=shadeName></b></div><div id=swatches role=group aria-label="Nuancier du dos"></div><nav><button type=button id=auto>Automatique</button></nav></fieldset><fieldset><legend>Dos</legend><label class=file>Prendre une photo<input type=file accept="image/*" id=spineCam capture=environment></label><label class=file>Importer<input type=file accept="image/*" id=spineFile ></label><img id=spineOld style="max-height:130px;max-width:100%"><div hidden id=spineBox><canvas id=spineView></canvas>Recadrer<label>Gauche<input type=range id=spinel min=0 max=99 value=0></label><label>Droite<input type=range id=spiner min=0 max=99 value=0></label><label>Haut<input type=range id=spinet min=0 max=99 value=0></label><label>Bas<input type=range id=spineb min=0 max=99 value=0></label></div><button hidden id=spineClear type=button>Retirer</button></fieldset><fieldset><legend>Couverture</legend><label class=file>Prendre une photo<input type=file accept="image/*" id=coverCam capture=environment></label><label class=file>Importer<input type=file accept="image/*" id=coverFile ></label><img id=coverOld style="max-height:130px;max-width:100%"><div hidden id=coverBox><canvas id=coverView></canvas>Recadrer<label>Gauche<input type=range id=coverl min=0 max=99 value=0></label><label>Droite<input type=range id=coverr min=0 max=99 value=0></label><label>Haut<input type=range id=covert min=0 max=99 value=0></label><label>Bas<input type=range id=coverb min=0 max=99 value=0></label></div><button hidden id=coverClear type=button>Retirer</button></fieldset><nav><button type=button onclick="d.close()">Annuler</button><button class=green>Enregistrer</button></nav></form></dialog>
+<div class=shadeRow>Couleur du dos <span id=shadeChip></span><b id=shadeName></b></div><div id=swatches role=group aria-label="Nuancier du dos"></div><nav><button type=button id=auto>Automatique</button></nav></fieldset><fieldset><legend>Dos</legend><label class=file>Prendre une photo<input type=file accept="image/*" id=spineCam capture=environment></label><label class=file>Importer<input type=file accept="image/*" id=spineFile ></label><img id=spineOld style="max-height:130px;max-width:100%"><div hidden id=spineBox><canvas id=spineView></canvas>Recadrer<label>Gauche<input type=range id=spinel min=0 max=99 value=0></label><label>Droite<input type=range id=spiner min=0 max=99 value=0></label><label>Haut<input type=range id=spinet min=0 max=99 value=0></label><label>Bas<input type=range id=spineb min=0 max=99 value=0></label></div><button hidden id=spineClear type=button>Retirer</button></fieldset><fieldset><legend>Couverture</legend><label class=file>Prendre une photo<input type=file accept="image/*" id=coverCam capture=environment></label><label class=file>Importer<input type=file accept="image/*" id=coverFile ></label><img id=coverOld style="max-height:130px;max-width:100%"><div hidden id=coverBox><canvas id=coverView></canvas>Recadrer<label>Gauche<input type=range id=coverl min=0 max=99 value=0></label><label>Droite<input type=range id=coverr min=0 max=99 value=0></label><label>Haut<input type=range id=covert min=0 max=99 value=0></label><label>Bas<input type=range id=coverb min=0 max=99 value=0></label></div><button hidden id=coverClear type=button>Retirer</button></fieldset><nav><button type=button id=cancel24>Annuler</button><button class=green id=save24>Enregistrer</button></nav></form></dialog>
 <style>
 body:not(.raw) main section button.spineA1.a1Ready img,body.raw main section .spineA1 canvas{display:none}
 main section button.spineA1.a1Ready{background:transparent}
@@ -272,21 +288,27 @@ function initMedia(b){
  for(let suffix of ['Cam','File'])el(k+suffix).onchange=async e=>{
  let file=e.target.files[0],session=media;if(!file)return
  e.target.value='';loading++
- try{let im=await decodePhoto(file);if(media!==session)return
+ try{let im=await decodePhoto(file);if(media!==session){im.close?.();return}
  media[k]?.close?.();media[k]=im;if(k==='cover'){clearPreview();prepareCoverButton();note('')}old.hidden=true;box.hidden=clear.hidden=false;ranges.forEach(x=>x.value=0);fixes.reset()}
  catch{alert('Photo illisible. Essaie un fichier JPEG ou PNG.')}
  finally{if(session===media)loading--}}
  }
 }
 function edit(b){
+begin24();const session24=context24;let saving24=false
 let fields=['t','a','ed','co','isbn','year','edition','height','width','depth','summary'],keys=['title','author','ed','co','isbn','year','edition','height','width','depth','summary'];el('f').reset();resetSearch(b);initMedia(b);el('h').textContent=b?'Fiche du livre':'Ajouter un livre';clearPreview()
-fields.forEach((x,i)=>el(x).value=x==='t'&&b?.pending?'':b?.[keys[i]]||'');prepareCoverButton();el('details').hidden=true;el('f').hidden=false;el('d').showModal();el('d').scrollTop=0
-el('f').onsubmit=async e=>{e.preventDefault();if(el('f').dataset.searching==='yes')return;let requested=valid(el('isbn').value)
-if(requested&&!el('t').value.trim()&&requested!==lastCode){await lookup();if(!el('d').open||requested!==lastCode||editing!==b)return}
-let item={...b};fields.forEach((x,i)=>item[keys[i]]=el(x).value.trim());if(item.isbn){let code=valid(item.isbn);if(!code){note('ISBN incorrect. Vérifie les chiffres ou efface ce champ.');return}item.isbn=code;if(db.all.some(x=>x.id!==b?.id&&valid(x.isbn||'')===code)){note('Cette édition est déjà dans ta bibliothèque.');return}}
+fields.forEach((x,i)=>el(x).value=x==='t'&&b?.pending?'':b?.[keys[i]]||'');prepareCoverButton();el('details').hidden=true;el('f').hidden=false;if(!card24.open)card24.showModal();card24.scrollTop=0;base24=state24()
+el('f').onsubmit=async e=>{e.preventDefault();if(saving24||el('f').dataset.searching==='yes')return;saving24=true;try{let requested=valid(el('isbn').value)
+if(requested&&requested!==lastCode&&(!el('t').value.trim()||requested!==valid(b?.isbn))){await lookup();if(!card24.open||session24!==context24||requested!==lastCode||editing!==b)return}
+let item={...b};fields.forEach((x,i)=>item[keys[i]]=el(x).value.trim());if(item.isbn){let code=valid(item.isbn);if(!code){note('ISBN incorrect. Vérifie les chiffres ou efface ce champ.');return}item.isbn=code;if(db.all.some(x=>x.id!==b?.id&&valid(x.isbn||'')===code)){note('Cette édition est déjà dans ta bibliothèque.');hint24();el('hint24').scrollIntoView({block:'center'});return}}
 if(!item.title&&!item.isbn){el('t').focus();note('Indique un ISBN ou un titre.');return}
 item.pending=!item.title
 if(item.pending)item.title='ISBN '+item.isbn
+if(!b&&item.isbn&&lookupTitle24&&item.title&&!item.pending&&!titleMatch24(lookupTitle24,item.title)&&!confirm('Le catalogue indique « '+lookupTitle24+' ». Associer ce numéro à « '+item.title+' » ?'))return
+if(b&&item.isbn&&item.isbn!==valid(b.isbn)&&!b.pending){
+ const reason=lookupTitle24&&!titleMatch24(lookupTitle24,b.title)?'Le catalogue indique « '+lookupTitle24+' » pour « '+b.title+' ».':!lookupTitle24?'Aucun titre trouvé pour ce numéro.':valid(b.isbn)?'Tu vas remplacer un ISBN déjà enregistré.':''
+ if(reason&&!confirm(reason+'\nAssocier cet ISBN à cette fiche ?'))return
+}
 if(item.isbn!==valid(b?.isbn)&&item.cover?.startsWith('https:')){delete item.cover;delete item.coverDate}
 assignCover(item)
 if(media.cover!==undefined)delete item.coverDate
@@ -300,6 +322,14 @@ item.palette=media.cover?dominant(el('coverView')):media.cover===null?'':item.pa
 if(!item.palette&&coverOf(item)&&!coverOf(item).startsWith('http')){
  try{let im=new Image;im.src=coverOf(item);await im.decode();item.palette=dominant(im)}catch{}
 }
+if(!card24.open||session24!==context24)return
+const candidates24=match24(item,b)
+if(candidates24[0]?.exact){hint24();return}
+if(candidates24.length&&(!b||!b.pending&&norm24(item.title)!==norm24(b.title)||b.pending&&!item.pending)){
+ const decision=await compare24(item,b,candidates24)
+ if(!decision||session24!==context24||!card24.open)return
+ if(decision.old)return complete24(decision.old,decision.result)
+}
 if(!b){item.id=db.all.length;db.order.unshift(item.id);mode.selectedIndex=0;q.value='';s.scrollLeft=0}
 if(!b||item.isbn!==b.isbn)delete item.checkedV8
 let map=faces(),prior=map[item.id];map[item.id]=el('face').value==='front'
@@ -307,7 +337,7 @@ db.all[item.id]=item
 try{localStorage.setItem('atelier2',JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{
 map[item.id]=prior;if(b)db.all[item.id]=b;else{db.all.pop();db.order.shift()}
 return alert('Stockage local plein. La fiche reste ouverte. Essaie une image plus petite ou retire une photo.')}
-el('d').close();draw();if(item.pending)msg.textContent='Livre enregistré avec son ISBN. La recherche reprendra à la prochaine ouverture de sa fiche.'}
+el('d').close();draw();if(item.pending)msg.textContent='Livre enregistré avec son ISBN. La recherche reprendra à la prochaine ouverture de sa fiche.'}finally{saving24=false}}
 if(b?.pending)lookup();else if(b)showBook(b)}
 </script><script src="meubles.js?v=22"></script><script>
 const ornaments={
@@ -397,7 +427,7 @@ function showBook(b){
  el('story').textContent=el('summary').value||'Aucun synopsis disponible pour cette édition.'
  }
  pane.hidden=false;el('f').hidden=true;refresh()
- el('modify').onclick=()=>{pane.hidden=true;el('f').hidden=false;el('d').scrollTop=0}
+ details24(b);el('modify').onclick=()=>{pane.hidden=true;el('f').hidden=false;el('d').scrollTop=0;base24=state24();hint24()}
  const needsCover=valid(b.isbn)&&!coverOf(b)&&canFindCover(b)&&!coverChecks.has(b.isbn)
  const needsData=b.isbn&&!b.checkedV8&&(!b.author||!b.ed||!b.summary||!coverOf(b)||!b.height||!b.width||!b.depth)&&!b.pending
  if(needsData||needsCover){
@@ -413,7 +443,7 @@ function showBook(b){
  for(let key of ['summary','height','width','depth'])if(!b[key]&&el(key).value)b[key]=el(key).value
  }
  if(foundCover&&!b.cover&&!b.hideCover)assignCover(b)
- if(needsData||foundCover)persist()
+ if(needsData||foundCover)persist();details24(b)
  }
  })
  }
@@ -427,6 +457,198 @@ draw()
 <nav><button id=cancelCam>Fermer</button><button id=retry>Réessayer</button><button class=green disabled id=snap>Capturer</button></nav>
 <label id=native class=file>Appareil photo du téléphone</label></dialog>
 <script>
+
+// V24 · rapprochements et consultation
+const keys24=['title','author','ed','co','year','edition','height','width','depth','summary','isbn']
+const names24={title:'Titre',author:'Auteur',ed:'Maison d’édition',co:'Collection',year:'Année',edition:'Édition',height:'Hauteur',width:'Largeur',depth:'Épaisseur',summary:'Synopsis',isbn:'ISBN',cover:'Couverture',spine:'Dos'}
+const ids24=['t','a','ed','co','year','edition','height','width','depth','summary','isbn']
+function norm24(v){
+ return searchText(v).replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+}
+function titleMatch24(a,b){
+ const x=norm24(a),y=norm24(b)
+ if(!x||!y)return 0
+ if(x===y||x.replaceAll(' ','')===y.replaceAll(' ',''))return 3
+ const main=v=>norm24(String(v).split(/\s+[-–—/]\s+|[:：]|\s+\(/)[0])
+ const m=main(a),n=main(b)
+ if(m.length>=5&&m===n)return 2
+ const [small,big]=x.length<y.length?[x,y]:[y,x]
+ return small.length>=9&&small.includes(' ')&&big.startsWith(small+' ')?1:0
+}
+function match24(item,exclude){
+ const code=valid(item.isbn),a=norm24(item.author)
+ const matches=[]
+ for(const b of db.all){
+  if(!b||b.decor||b.id===exclude?.id)continue
+  const other=valid(b.isbn)
+  if(code&&code===other)return [{b,exact:true}]
+  if(item.pending||b.pending)continue
+  const rank=titleMatch24(b.title,item.title)
+  if(!rank)continue
+  const ba=norm24(b.author)
+  const same=a&&ba&&(' '+a+' ').includes(' '+ba+' ')||a&&ba&&(' '+ba+' ').includes(' '+a+' ')
+  matches.push({b,rank:rank*4+(same?2:ba&&a?-1:0),different:!!(code&&other&&code!==other),authorWarning:!!(a&&ba&&!same)})
+ }
+ return matches.sort((a,b)=>b.rank-a.rank)
+}
+function missing24(v){return v==null||String(v).trim()===''}
+function combine24(book,proposed){
+ const left=valid(book.isbn),right=valid(proposed.isbn)
+ if(left&&right&&left!==right)throw Error('Éditions différentes')
+ const result={...book},added=[]
+ for(const key of keys24){
+  if(key==='title'&&proposed.pending)continue
+  if((missing24(result[key])||(key==='title'&&result.pending))&&!missing24(proposed[key])){
+   result[key]=proposed[key];added.push(key)
+   if(key==='title')result.pending=false
+  }
+ }
+ if(!book.spine&&proposed.spine){result.spine=proposed.spine;added.push('spine')}
+ if(!book.hideCover&&!coverOf(book)&&proposed.cover){
+  result.cover=proposed.cover;added.push('cover')
+  if(proposed.coverDate)result.coverDate=proposed.coverDate
+  if(!book.palette&&proposed.palette)result.palette=proposed.palette
+ }
+ if(added.includes('isbn'))delete result.checkedV8
+ return {result,added}
+}
+function purchase24(b){
+ const date=v=>/^\d{4}-\d\d-\d\d/.test(v)?v.slice(0,10).split('-').reverse().join('/'):String(v)
+ const items=[]
+ if(b.added)items.push('Ajout le '+date(b.added))
+ if(b.purchased&&b.purchased!==b.added)items.push('Achat le '+date(b.purchased))
+ if(Number.isInteger(b.priceCents))items.push((b.priceCents/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}))
+ return items.join(' · ')
+}
+function describe24(b){
+ return [b.author,b.ed,b.co,b.year,b.edition,b.isbn?'ISBN '+b.isbn:'Sans ISBN',purchase24(b)].filter(Boolean).join(' · ')
+}
+const card24=el('d'),form24=el('f'),choice24=el('choice24')
+let base24='',lookupTitle24='',context24=0,waiting24=null
+function state24(){
+ return JSON.stringify([...ids24.map(k=>el(k).value.trim()),el('face').value,manual?chosenShade:'',media?.cover!==undefined,media?.spine!==undefined,foundCover||''])
+}
+function dirty24(){return !form24.hidden&&(loading>0||state24()!==base24)}
+function leave24(){
+ if(!dirty24()||confirm('Quitter la fiche et abandonner les modifications non enregistrées ?'))card24.close()
+}
+function outside24(dialog,e){
+ const r=dialog.getBoundingClientRect()
+ return e.target===dialog&&(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom)
+}
+function dismiss24(dialog,close){
+ let started=null
+ dialog.addEventListener('pointerdown',e=>{started=e.isPrimary!==false&&e.button===0&&outside24(dialog,e)?[e.clientX,e.clientY]:null})
+ dialog.addEventListener('pointercancel',()=>started=null)
+ dialog.addEventListener('click',e=>{
+  const p=started;started=null
+  if(p&&outside24(dialog,e)&&Math.hypot(e.clientX-p[0],e.clientY-p[1])<12){e.preventDefault();close()}
+ })
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()})
+}
+dismiss24(card24,leave24)
+dismiss24(choice24,()=>resolve24(null))
+el('cancel24').onclick=leave24
+card24.addEventListener('close',()=>{
+ if(card24.open)return
+ context24++;releaseMedia24();resolve24(null)
+})
+function releaseMedia24(){
+ for(const k of ['cover','spine'])media?.[k]?.close?.()
+ media={};loading=0
+}
+function begin24(){
+ releaseMedia24();context24++;lookupTitle24='';filled={}
+ el('hint24').hidden=true
+ el('catalog24').hidden=true
+}
+function details24(b){
+ const p=el('data24');p.replaceChildren()
+ const rows=[['Collection',b.co],['Édition',b.edition],['ISBN',b.isbn],['Inventaire',purchase24(b)]]
+ for(const [label,value] of rows)if(value){
+  const dt=document.createElement('dt'),dd=document.createElement('dd')
+  dt.textContent=label;dd.textContent=value;p.append(dt,dd)
+ }
+ p.hidden=!p.children.length
+ const quick=el('quick24')
+ quick.hidden=!!valid(b.isbn)
+ quick.onclick=()=>{el('modify').click();el('isbn').focus()}
+}
+function catalog24(){
+ const p=el('catalog24')
+ p.hidden=!lookupTitle24||!el('t').value.trim()||!!titleMatch24(lookupTitle24,el('t').value)
+ p.textContent=p.hidden?'':'Titre du catalogue : « '+lookupTitle24+' ». Vérifie que le numéro correspond à ton livre.'
+}
+function hint24(){
+ const box=el('hint24');box.hidden=true;box.replaceChildren()
+ if(!card24.open||form24.hidden)return
+ catalog24()
+ const item={isbn:el('isbn').value,title:el('t').value,author:el('a').value}
+ const matches=match24(item,editing)
+ if(!matches.length||editing&&!matches[0].exact&&norm24(item.title)===norm24(editing.title))return
+ box.hidden=false
+ if(matches[0].exact){
+  const b=matches[0].b
+  line24(box,'strong','ISBN déjà enregistré')
+  line24(box,'p',b.title+(b.author?' · '+b.author:''))
+  button24(box,'Ouvrir cette fiche',()=>jump24(b))
+ }else{
+  line24(box,'strong',matches.length===1?'Titre proche · '+matches[0].b.title:matches.length+' titres proches dans la bibliothèque')
+  line24(box,'p',editing?'Tu pourras vérifier avant de valider.':'Tu pourras comparer les fiches avant de valider.')
+ }
+}
+function jump24(b){
+ if((loading||manual&&chosenShade!==editing?.tint||el('face').value!==(editing&&faces()[editing.id]?'front':'back')||media?.spine!==undefined||media?.cover!==undefined||ids24.some((k,i)=>k!=='isbn'&&el(k).value.trim()!==String(editing?.[keys24[i]]||'')&&el(k).value!==filled[k]))&&!confirm('Ouvrir l’autre fiche et abandonner les modifications en cours ?'))return
+ edit(b)
+}
+function line24(parent,tag,text){const child=document.createElement(tag);child.textContent=text;parent.append(child);return child}
+function button24(parent,label,fn,primary=false){
+ const btn=line24(parent,'button',label);btn.type='button';btn.onclick=fn;if(primary)btn.className='green';return btn
+}
+function resolve24(value){
+ if(choice24.open)choice24.close()
+ const done=waiting24;waiting24=null;done?.(value)
+}
+function compare24(item,b,matches){
+ const panel=el('choices24');panel.replaceChildren()
+ el('choiceHeading24').textContent=matches.length===1?'Un titre ressemble au tien':'Plusieurs titres se ressemblent'
+ line24(panel,'small',b?'FICHE MODIFIÉE':'NOUVELLE SAISIE')
+ line24(panel,'h3',item.title)
+ line24(panel,'p',describe24(item))
+ for(const m of matches){
+  const old=m.b,card=document.createElement('div')
+  card.className='candidate24';panel.append(card)
+  line24(card,'small','DANS MA BIBLIOTHÈQUE')
+  line24(card,'h3',old.title);line24(card,'p',describe24(old))
+  if(m.different){line24(card,'p','ISBN différents. Les deux éditions resteront séparées.');continue}
+  if(b)continue
+  const {result,added}=combine24(old,item)
+  if(m.authorWarning)line24(card,'strong','Les noms d’auteur diffèrent. Vérifie le livre.')
+  if(!added.length){line24(card,'p','Aucun champ vide à compléter.');continue}
+  const fields=line24(card,'dl','')
+  for(const key of added){
+   line24(fields,'dt',names24[key])
+   const val=['spine','cover'].includes(key)?'Image':String(result[key])
+   line24(fields,'dd',val.length>115?val.slice(0,112)+'…':val)
+  }
+  line24(card,'p','Seuls ces éléments seront ajoutés. La fiche conserve ses photos, ses données d’achat et sa place.')
+  if((item.cover?.startsWith('data:')&&!added.includes('cover'))||(item.spine&&!added.includes('spine')))line24(card,'strong','Les nouvelles photos en conflit ne seront pas enregistrées.')
+  button24(card,'Compléter cette fiche',()=>resolve24({old,result}),true)
+ }
+ button24(panel,b?'Conserver les deux fiches':'Créer une nouvelle fiche',()=>resolve24({separate:true}),!!b||matches.every(m=>m.different))
+ button24(panel,'Revenir à la saisie',()=>resolve24(null))
+ return new Promise(resolve=>{waiting24=resolve;choice24.showModal();choice24.scrollTop=0})
+}
+function complete24(old,item){
+ if(db.all[old.id]!==old){alert('La fiche a changé. Vérifie les informations puis réessaie.');return}
+ db.all[old.id]=item
+ try{localStorage.setItem('atelier2',JSON.stringify(db))}
+ catch{db.all[old.id]=old;alert('Espace insuffisant. Ta fiche d’origine est conservée.');return}
+ window.dispatchEvent(new Event('atelier-saved'));card24.close();draw()
+ msg.textContent='« '+item.title+' » · Fiche complétée, sans ajouter de livre.'
+}
+for(const key of ['t','a'])el(key).addEventListener('input',hint24)
+
 const clean=s=>String(s).replace(/^\s*ISBN(?:-1[03])?\s*:?/i,'').replace(/[\s\u2010-\u2015-]/g,'').toUpperCase()
 function digit(s){return (10-[...s].reduce((n,c,i)=>n+c*(1+i%2*2),0)%10)%10}
 function valid(value){
@@ -446,7 +668,7 @@ let epoch=0,lastCode='',foundCover='',timer,editing
 const note=s=>{el('notice').textContent=s;if(s&&el('d').open&&el('notice').getBoundingClientRect().bottom<0)el('notice').scrollIntoView({block:'center'})}
 function busy(b){el('f').dataset.searching=b?'yes':'no';for(let x of ['find','betterCover','shot','album'])el(x).disabled=b;el('f').querySelector('button:not([type])').disabled=b}
 function resetSearch(b){clearTimeout(timer);coverSearch?.abort();epoch++;editing=b;lastCode='';clearPreview();note('');busy(false)}
-el('d').addEventListener('close',()=>resetSearch())
+el('d').addEventListener('close',()=>{if(!card24.open)resetSearch()})
 const yearOf=s=>String(s).match(/\b(?:1[5-9]|20)\d\d\b/)?.[0]
 const cm=s=>String(s).replace(',','.').match(/^(\d+(?:\.\d+)?)\s*cm/i)?.[1]
 async function request(url,xml=false){
@@ -621,11 +843,12 @@ async function editionByISBN(code,coverOnly=false){
 async function lookup(coverOnly=false){
  clearTimeout(timer)
  let code=valid(el('isbn').value)
+ if(!coverOnly)lookupTitle24=''
  if(!code){note('Vérifie les 10 ou 13 caractères de l’ISBN.');return}
  coverSearch?.abort();clearPreview()
  let id=++epoch;lastCode=code;el('isbn').value=code
  let duplicate=db.all.find(b=>b.id!==editing?.id&&valid(b.isbn||'')===code)
- if(duplicate){busy(false);note('Déjà dans ta bibliothèque — '+duplicate.title);return}
+ if(duplicate){busy(false);hint24();note('Déjà dans ta bibliothèque — '+duplicate.title);return}
  const previous=editing&&valid(editing.isbn)===code?editing.cover:''
  const keep=!canFindCover(editing)||(!coverOnly&&!!previous)
  const finishCover=keep?null:startCoverSearch(code,id,previous)
@@ -639,7 +862,7 @@ async function lookup(coverOnly=false){
  let results=await Promise.allSettled([national,openBook,google,editionByISBN].map(async(fn,i)=>{
  let data=await fn(code,coverOnly)
  if(id!==epoch||!data)return
- rows[i]=data;if(coverOnly)return;apply()
+ rows[i]=data;if(coverOnly)return;apply();lookupTitle24=rows.find(x=>x?.t)?.t||'';hint24()
  if(!el('details').hidden&&el('summary').value)el('story').textContent=el('summary').value
  if(data.t)note('Titre trouvé · '+data.t+' · Recherche des autres informations…')
  }))
@@ -654,19 +877,19 @@ async function lookup(coverOnly=false){
   }
   if(id===epoch)note(!canFindCover(editing)||keep?(coverOnly?'Couverture conservée.':message):
     messageStart+(foundCover?'Couverture trouvée':previous?'Aucune meilleure image trouvée. Couverture conservée.':'Couverture indisponible'))
- }finally{if(id===epoch)busy(false)}
+ }finally{if(id===epoch){busy(false);hint24()}}
 }
 el('find').onclick=()=>lookup()
 el('betterCover').onclick=()=>lookup(true)
 el('isbn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();lookup()}}
 function changed(){
- resetSearch(editing);prepareCoverButton()
+ resetSearch(editing);lookupTitle24='';prepareCoverButton()
  for(let key in filled)if(el(key).value===filled[key])el(key).value=''
  filled={};if(!editing)el('pic').style.display='none'
- if(valid(el('isbn').value))timer=setTimeout(lookup,400)
+ hint24();if(valid(el('isbn').value))timer=setTimeout(lookup,400)
 }
 el('isbn').oninput=changed
-el('d').addEventListener('close',()=>{filled={}})
+el('d').addEventListener('close',()=>{if(!card24.open)filled={}})
 const scripts={}
 function loadScript(name){return scripts[name]??=new Promise((resolve,reject)=>{let script=document.createElement('script');script.onload=resolve;script.onerror=()=>{delete scripts[name];reject(Error())};script.src=name;document.head.append(script)})}
 async function scan(canvas,id){
