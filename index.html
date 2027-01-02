@@ -1,4 +1,4 @@
-<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Ma bibliothèque</title>
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="theme-color" content="#324e42"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Ma bibliothèque</title>
 <style>
 #picSource:not([hidden]),#jacketSource:not([hidden]){display:block;text-align:center;font-size:12px;line-height:1.45;color:#556452;margin:8px 0 12px}
 #jacketSource:not([hidden]){margin-top:-8px}
@@ -50,11 +50,54 @@ main.searching{scroll-snap-type:none}
 
 #s button[data-book-id].dimmed{opacity:.24}
 
-@media(prefers-reduced-motion:no-preference){#s button[data-book-id]{transition:opacity .15s}}</style><link rel="stylesheet" href="atelier.css?v=15"><svg width="0" height="0" style="position:absolute"><filter id="wash" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".36" result="soft"/><feComponentTransfer><feFuncR type="linear" slope=".96" intercept=".045"/><feFuncG type="linear" slope=".95" intercept=".04"/><feFuncB type="linear" slope=".94" intercept=".03"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="lighten"/></filter></svg><header><div><small id=count aria-live="polite"></small><h1>Ma bibliothèque</h1></div><button class=green onclick="edit()">＋ Ajouter</button></header>
+@media(prefers-reduced-motion:no-preference){#s button[data-book-id]{transition:opacity .15s}}</style><link rel="stylesheet" href="atelier.css?v=15"><svg width="0" height="0" style="position:absolute"><filter id="wash" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".36" result="soft"/><feComponentTransfer><feFuncR type="linear" slope=".96" intercept=".045"/><feFuncG type="linear" slope=".95" intercept=".04"/><feFuncB type="linear" slope=".94" intercept=".03"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="lighten"/></filter></svg><header><div><small id=count aria-live="polite"></small><h1 id="heading28">Ma bibliothèque</h1></div><button class=green onclick="edit()">＋ Ajouter</button></header>
 <nav><input type=search placeholder="Titre, auteur, éditeur…" id=q oninput="highlightBooks(true)"><button onclick="step(-1)" aria-label=Précédent>←</button><button onclick="step(1)" aria-label=Suivant>→</button></nav>
-<aside><div class="arrangeBar"><select id=mode aria-label="Classement et dispositions"><option>Rangement libre</option><option>Par auteur</option><option>Par titre</option><option>Par éditeur</option><option>Par collection</option></select><button id=move>Réorganiser</button></div><button hidden class=green id=addDecor>＋ Ajouter un décor</button><button hidden id=removeDecor>Retirer le décor</button><button hidden id=endPlace>Placer à la fin</button><button hidden id=addUnit>＋ Ajouter un meuble</button><button id=save>Enregistrer la disposition</button><button hidden id=forget>Supprimer cette disposition</button><button id="backupOpen">Sauvegarde</button><button id="syncOpen">Synchroniser</button></aside>
-<dialog id=discard><h2>Supprimer cette disposition ?</h2><p id=discardName></p><p>Tes livres et les autres dispositions seront conservés. Tu reviendras au rangement libre.</p><nav><button id=keep>Annuler</button><button id=erase>Supprimer</button></nav></dialog>
-<p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Version 24 · Sauvegarde sur cet appareil<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer>
+<div id="areas28" role="group" aria-label="Mes espaces"><button id="go28library" onclick="area28('library')">Bibliothèque</button><button id="go28wish" onclick="area28('wish')">Envies</button><button id="go28past" onclick="area28('past')">Anciens livres</button></div><aside><div class="arrangeBar"><select id=mode aria-label="Classement et dispositions"><option>Rangement libre</option><option>Par auteur</option><option>Par titre</option><option>Par éditeur</option><option>Par collection</option></select><button id=move>Réorganiser</button></div><button hidden class=green id=addDecor>＋ Ajouter un décor</button><button hidden id=removeDecor>Retirer le décor</button><button hidden id=endPlace>Placer à la fin</button><button hidden id=addUnit>＋ Ajouter un meuble</button><button id=save>Enregistrer la disposition</button><button hidden id=forget>Supprimer cette disposition</button><button id="openExcel28">Excel</button><button id="backupOpen">Sauvegarde</button><button id="syncOpen">Synchroniser</button></aside>
+<style>
+#areas28{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+#areas28 button{font-size:14px;line-height:1.2;padding:8px 14px;border:1px solid transparent;color:#465449;background:none}
+#areas28 button[aria-pressed=true]{color:#fff;background:#324e42}
+#areas28 button:disabled{opacity:.6}
+#details .actions28{margin-top:22px;border-top:1px solid #dcd5c4;padding-top:10px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+#details .actions28 button,.small28{font-size:13px;padding:8px 12px}
+#del28{color:#893e31;border-color:#ceaa99}
+#ask28,#excel28,#install28{box-sizing:border-box;max-width:94vw;max-height:88dvh}
+#ask28 strong{font:23px Georgia}
+#check28{max-height:34vh;overflow:auto;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+#check28 p{padding:9px 0;margin:0;border-bottom:1px solid #dfd7c6}
+#check28 small{font-size:13px;letter-spacing:normal;color:#5d6458;display:block;margin-top:3px}
+#bar28{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;font-size:13px;margin:8px auto 28px}
+#bar28 button{font-size:13px;padding:7px 12px}
+#bar28 [hidden],#d [hidden],#areas28 [hidden],aside [hidden]{display:none!important}
+#toast28:empty{display:none}
+#toast28{font-size:14px;background:#e8eee6;padding:12px;text-align:center;border-radius:10px}
+#syncDecision28{padding:12px;border:1px solid #b78a5b;border-radius:12px;margin:10px 0}
+#syncDecision28 p{margin:0 0 8px}
+#test25{padding:15px 18px;background:#eee9da;border-radius:15px}
+#test25 b{font:22px Georgia}
+#test25 button{padding:10px 14px}
+#d .actions28 button.green{color:white}
+#d #money28{margin-top:12px}
+@media(max-width:550px){#areas28{gap:0}#areas28 button{padding:7px 9px;font-size:13px}#d button,#syncPanel button,#excel28 button,#backupPanel button{min-height:40px}#d input,#d textarea{font-size:16px}}
+</style>
+<dialog class="v25" id="ask28" aria-labelledby="askTitle28"><strong id="askTitle28"></strong><p id="askText28"></p><div class="pair25"><button id="no28">Annuler</button><button class="green" id="yes28">Confirmer</button></div></dialog>
+<dialog class="v25" id="excel28" aria-labelledby="xlTitle28">
+<header><h2 id="xlTitle28">Inventaire Excel</h2><button onclick="this.closest('dialog').close()">Fermer</button></header>
+<p id="xlStats28" class="stat25"></p><p>Le classeur réunit les trois espaces. Pour le modifier, conserve la colonne masquée qui identifie chaque livre. Les photos et les rangements restent dans la sauvegarde complète.</p>
+<div class="pair25"><button id="export28" class="green">Exporter en .xlsx</button><button id="import28">Importer un fichier</button></div><input hidden type="file" id="file28" accept=".xlsx,.xlsm">
+<p class="sub25">La première feuille doit contenir « Titre ». Les cases vides et les lignes absentes ne suppriment rien. Les macros ne sont jamais exécutées.</p>
+<p role="status" id="xlInfo28"></p><div id="check28"></div>
+<div class="pair25"><button id="apply28" class="green" hidden>Appliquer les changements</button><button id="abort28" hidden>Annuler</button></div>
+</dialog>
+<dialog class="v25" id="install28" aria-labelledby="inTitle28">
+<header><h2 id="inTitle28">Installation</h2><button onclick="this.closest('dialog').close()">Fermer</button></header>
+<p id="off28" class="stat25">La préparation hors connexion se fait sur le site en ligne.</p>
+<button id="installGo28" hidden class="green">Installer l’application</button>
+<p>Sur Android, ouvre le site dans Chrome, puis le menu ⋮ et « Ajouter à l’écran d’accueil » ou « Installer l’application ». Sur ordinateur, utilise l’icône d’installation dans la barre d’adresse si elle apparaît.</p>
+<p>Installe depuis le navigateur qui contient tes livres. Un autre navigateur ou un nouvel appareil a son propre stockage. Restaure ta copie privée ou synchronise avant de commencer.</p>
+<p>Une fois la préparation terminée, les fiches et les photos enregistrées restent consultables hors connexion. Les couvertures distantes, la recherche en ligne et la synchronisation nécessitent une connexion.</p>
+</dialog><p id="toast28" role="status"></p><dialog id=discard><h2>Supprimer cette disposition ?</h2><p id=discardName></p><p>Tes livres et les autres dispositions seront conservés. Tu reviendras au rangement libre.</p><nav><button id=keep>Annuler</button><button id=erase>Supprimer</button></nav></dialog>
+<p id=msg aria-live=polite></p><div id=moves></div><main id=s></main><footer id=foot>Version 28 · Sauvegarde sur cet appareil<br>Notices BnF · Open Library · Google Books · Dos illustrés et formats indicatifs</footer><div id="bar28"><span id="offBadge28"></span><button id="how28">Installation et hors connexion</button></div>
 <dialog id=unit><form id=unitForm><h2 id=unitHeading></h2>
 <label>Écriteau facultatif<input id=unitName maxlength=30 placeholder="Typographie"></label>
 <label>Largeur<select id=unitWidth><option value=300>Étroite · 50 cm</option><option value=360>Classique · 80 cm</option><option value=434>Large · 120 cm</option></select></label>
@@ -78,10 +121,10 @@ main.searching{scroll-snap-type:none}
 #quick24:not([hidden]){display:block;margin:10px auto 16px;font-size:14px}
 #hint24 button{font-size:14px}
 #d .file{vertical-align:middle}
-@media(max-width:500px){#choice24,#d{padding:18px}#d button,#d .file{font-size:14px}#d nav{gap:6px}#choice24 dl,#data24:not([hidden]){gap:5px 9px;font-size:13px}}</style><dialog id="choice24" aria-labelledby="choiceHeading24"><h2 id="choiceHeading24"></h2><div id="choices24"></div></dialog><dialog id=d><div id=details hidden><nav><button id=modify>Modifier la fiche</button><button onclick="this.closest('dialog').close()">Fermer</button></nav><div id=jacket></div><small hidden id=jacketSource></small><h2 id=bookTitle></h2><div id=byline></div><div id=publisher></div><dl hidden id=data24></dl><button type=button id=quick24 hidden>Compléter par ISBN</button><h3>Synopsis</h3><p id=story></p></div><form id=f><h2 id=h></h2><label>ISBN<input id=isbn placeholder="10 ou 13 chiffres" inputmode="text" enterkeyhint="search" autocomplete=off></label>
+@media(max-width:500px){#choice24,#d{padding:18px}#d button,#d .file{font-size:14px}#d nav{gap:6px}#choice24 dl,#data24:not([hidden]){gap:5px 9px;font-size:13px}}</style><dialog id="choice24" aria-labelledby="choiceHeading24"><h2 id="choiceHeading24"></h2><div id="choices24"></div></dialog><dialog id=d><div id=details hidden><nav><button id=modify>Modifier la fiche</button><button onclick="this.closest('dialog').close()">Fermer</button></nav><div id=jacket></div><small hidden id=jacketSource></small><h2 id=bookTitle></h2><div id=byline></div><div id=publisher></div><dl hidden id=data24></dl><button type=button id=quick24 hidden>Compléter par ISBN</button><h3>Synopsis</h3><p id=story></p><div id="actions28" class="actions28"></div><p id="actionNote28" role="status"></p></div><form id=f><h2 id=h></h2><label>ISBN<input id=isbn placeholder="10 ou 13 chiffres" inputmode="text" enterkeyhint="search" autocomplete=off></label>
 <nav><button type=button class=green id=find>Rechercher</button></nav><label class=file>Photographier l’ISBN<input type=file accept="image/*" id=shot capture=environment></label><label class=file>Importer une photo<input type=file accept="image/*" id=album ></label><p style="font-size:13px;line-height:1.45">Cadre le code-barres ou la ligne ISBN de près. La photo reste sur ton appareil. Seul le numéro est envoyé à la BnF, Open Library et Google Books pour la recherche. Tu peux aussi saisir seulement l’ISBN et enregistrer sans titre.</p>
 <p role=status id=notice></p><div id=catalog24 hidden role=status></div><div id=hint24 hidden role=status></div><img id=pic alt="Couverture proposée"><small hidden id=picSource></small><button type=button hidden id=betterCover>Rechercher la couverture</button><label>Titre<input id=t placeholder="Automatique avec un ISBN"></label><label>Auteur<input id=a></label><label>Maison d’édition<input id=ed placeholder="Gallimard"></label><label>Collection<input id=co></label><label>Année<input id=year></label><label>Version du livre (facultatif)<input id=edition placeholder="2ᵉ édition, édition illustrée…"></label>
-<label>Synopsis<textarea id=summary rows=4></textarea></label>Dimensions en cm<nav><label>Hauteur<input id=height type=number min=0.01 step=any></label><label>Largeur<input id=width type=number min=0.01 step=any></label><label>Épaisseur<input id=depth type=number min=0.01 step=any></label></nav>
+<label>Synopsis<textarea id=summary rows=4></textarea></label><fieldset id="money28"><legend>Inventaire</legend><label>Date d’ajout<input id="added28" type="date"></label><label>Date d’achat<input id="purchased28" type="date"></label><label>Prix d’achat TTC (€)<input id="price28" inputmode="decimal" placeholder="0,00"></label></fieldset>Dimensions en cm<nav><label>Hauteur<input id=height type=number min=0.01 step=any></label><label>Largeur<input id=width type=number min=0.01 step=any></label><label>Épaisseur<input id=depth type=number min=0.01 step=any></label></nav>
 <fieldset><legend>Présentation</legend><label>Dans cette disposition <select id=face><option value=back>De dos</option><option value=front>De face</option></select></label>
 <div class=shadeRow>Couleur du dos <span id=shadeChip></span><b id=shadeName></b></div><div id=swatches role=group aria-label="Nuancier du dos"></div><nav><button type=button id=auto>Automatique</button></nav></fieldset><fieldset><legend>Dos</legend><label class=file>Prendre une photo<input type=file accept="image/*" id=spineCam capture=environment></label><label class=file>Importer<input type=file accept="image/*" id=spineFile ></label><img id=spineOld style="max-height:130px;max-width:100%"><div hidden id=spineBox><canvas id=spineView></canvas>Recadrer<label>Gauche<input type=range id=spinel min=0 max=99 value=0></label><label>Droite<input type=range id=spiner min=0 max=99 value=0></label><label>Haut<input type=range id=spinet min=0 max=99 value=0></label><label>Bas<input type=range id=spineb min=0 max=99 value=0></label></div><button hidden id=spineClear type=button>Retirer</button></fieldset><fieldset><legend>Couverture</legend><label class=file>Prendre une photo<input type=file accept="image/*" id=coverCam capture=environment></label><label class=file>Importer<input type=file accept="image/*" id=coverFile ></label><img id=coverOld style="max-height:130px;max-width:100%"><div hidden id=coverBox><canvas id=coverView></canvas>Recadrer<label>Gauche<input type=range id=coverl min=0 max=99 value=0></label><label>Droite<input type=range id=coverr min=0 max=99 value=0></label><label>Haut<input type=range id=covert min=0 max=99 value=0></label><label>Bas<input type=range id=coverb min=0 max=99 value=0></label></div><button hidden id=coverClear type=button>Retirer</button></fieldset><nav><button type=button id=cancel24>Annuler</button><button class=green id=save24>Enregistrer</button></nav></form></dialog>
 <style>
@@ -92,23 +135,151 @@ main section button.spineA1.a1Ready{background:transparent}
 <script>
 let books='Les Vagues|Woolf;La Peste|Camus;Orlando|Woolf;Dune|Herbert;La Place|Ernaux;Le Mur|Sartre;Nadja|Breton;Beloved|Morrison;Le Procès|Kafka;L’Écume des jours|Vian;Fictions|Borges;Emma|Austen;Le Ravissement|Duras;Sido|Colette;Germinal|Zola;La Vie mode d’emploi|Perec;Le Grand Meaulnes|Alain-Fournier;Jane Eyre|Brontë;L’Odyssée|Homère;Persuasion|Austen;Les Années|Ernaux;Voyage en Italie|Goethe;La Promesse|Gary;Sylvie|Nerval;L’Amant|Duras;Alcools|Apollinaire;Le Pays|Darrieussecq;La Chambre claire|Barthes;Espèces d’espaces|Perec;Les Mots|Sartre;La Cloche de verre|Plath;Moby Dick|Melville;Un cœur simple|Flaubert;L’Usage du monde|Bouvier;Les Fleurs du mal|Baudelaire;Mrs Dalloway|Woolf;Le Horla|Maupassant;Le Baron perché|Calvino;Pauline|Sand;La Nuit|Wiesel;Bonjour tristesse|Sagan;Une vie|Maupassant;La Chartreuse|Stendhal;L’Île|Merle;Poésies|Rimbaud'.split(';').map(x=>x.split('|'))
 const el=id=>document.getElementById(id),mode=el('mode'),s=el('s'),msg=el('msg'),moves=el('moves'),q=el('q')
+const storage25=localStorage
+
+// Éviter qu’un ancien onglet réécrive une version plus récente.
+const key25='atelier2',stamp25='elysana.sync.v1'
+let source25=storage25.getItem(key25),stale25=false,blocked25=false,restoring25=false
+function ok25(){
+ if(stale25||source25!==storage25.getItem(key25)){
+  stale25=true
+  el('foot').textContent='Une autre fenêtre a modifié la bibliothèque. Télécharge tes changements puis actualise la page.'
+  throw Error('Bibliothèque modifiée dans un autre onglet. Actualise la page.')
+ }
+}
+function write25(raw){
+ ok25()
+ storage25.setItem(key25,raw)
+ source25=raw
+}
+
+
+let space28='library',areaBusy28=false
+const spaces28={library:'Bibliothèque',wish:'Envies',past:'Anciens livres'}
+function spaceOf28(b){return b.space||'library'}
+function real28(b){return !!b&&!b.decor&&!b.deleted}
+function area28(which){
+ if(moving)return
+ space28=which;mode.selectedIndex=0;q.value='';s.scrollLeft=0;el('toast28').textContent='';draw()
+}
+function areaUI28(){
+ const main=space28==='library'
+ for(let k of Object.keys(spaces28)){
+  const btn=el('go28'+k);btn.disabled=moving
+  btn.setAttribute('aria-pressed',String(space28===k))
+ }
+ el('move').closest('.arrangeBar').hidden=!main
+ el('save').hidden=!main
+ el('heading28').textContent=main?'Ma bibliothèque':space28==='wish'?'Mes envies':'Mes anciens livres'
+}
+function transfer28(data,id,to){
+ const b=data.all[id]
+ if(!real28(b))throw Error('Livre absent.')
+ if(to!==null&&spaceOf28(b)===to)return
+ data.order=data.order.filter(x=>x!==id)
+ for(const layout of [data,...data.saved,...Object.values(data.sortViews||{})]){
+  if(!layout)continue
+  if(layout.ids)layout.ids=layout.ids.filter(x=>x!==id)
+  if(layout.places)delete layout.places[id]
+  if(to===null&&layout.faces)delete layout.faces[id]
+ }
+ if(to===null)data.all[id]={id,title:'',deleted:true}
+ else if(to==='library'){delete b.space;data.order.unshift(id)}
+ else b.space=to
+}
+function note28(message){el('toast28').textContent=message}
+function ask28(title,message,label){
+ const p=el('ask28');if(p.open)return Promise.resolve(false)
+ el('askTitle28').textContent=title;el('askText28').textContent=message
+ el('yes28').textContent=label||'Confirmer'
+ return new Promise(resolve=>{
+  let done=false
+  const finish=ok=>{if(done)return;done=true;p.close();resolve(ok)}
+  el('no28').onclick=()=>finish(false);el('yes28').onclick=()=>finish(true)
+  p.oncancel=e=>{e.preventDefault();finish(false)}
+  p.onclick=e=>{if(outside24(p,e))finish(false)}
+  p.showModal()
+ })
+}
+async function commit28(next,label,guard){
+ if(areaBusy28||restoring25||window.sync25?.busy())throw Error('Une opération est en cours. Réessaie dans un instant.')
+ ok25();const before=source25
+ areaBusy28=true
+ try{
+  const bk=window.libraryBackup
+  bk.validated(next)
+  await bk.protect(db,label)
+  ok25()
+  if(before!==source25||!guard())throw Error('La bibliothèque a changé. Recommence après vérification.')
+  write25(JSON.stringify(next));bk.install(next)
+  window.dispatchEvent(new Event('atelier-saved'))
+ }finally{areaBusy28=false}
+}
+function actions28(book){
+ let root=el('actions28');root.replaceChildren()
+ const here=spaceOf28(book)
+ const action=(to,label,primary=false)=>{
+  const btn=button24(root,label,async()=>{
+   if(areaBusy28)return
+   if(to===null&&!await ask28('Supprimer ce livre ?','« '+book.title+' » sera retiré de tous les rangements. Tu pourras restaurer la copie précédente dans Sauvegarde.','Supprimer'))return
+   if(!card24.open||db.all[book.id]!==book)return
+   const session=context24
+   resetSearch(book)
+   const next=structuredClone(db)
+   transfer28(next,book.id,to)
+   try{
+    await commit28(next,to===null?'Avant suppression':'Avant déplacement',()=>session===context24&&card24.open)
+    card24.close();area28(to||here)
+    note28(to===null?'Livre supprimé. Pour annuler, ouvre Sauvegarde puis Copies de secours.':'« '+book.title+' » · '+spaces28[to])
+   }catch(e){el('actionNote28').textContent=e.message}
+  },primary)
+  if(to===null)btn.id='del28'
+ }
+ if(here!=='library')action('library',here==='wish'?'Je l’ai acheté':'Remettre dans ma bibliothèque',true)
+ if(here!=='wish')action('wish','Déplacer dans mes envies')
+ if(here!=='past')action('past','Je ne le possède plus')
+ action(null,'Supprimer le livre')
+ el('actionNote28').textContent=''
+}
+function cents28(value){
+ if(value==null||String(value).trim()==='')return null
+ const v=String(value).replace(/[\s€]/g,'').replace(',','.')
+ if(!/^\d+(?:\.\d{1,2})?$/.test(v)||!Number.isSafeInteger(Math.round(Number(v)*100)))throw Error('Vérifie le prix d’achat.')
+ return Math.round(Number(v)*100)
+}
+function dates28(b){
+ for(const k of ['added','purchased'])el(k+'28').value=b?.[k]?.slice?.(0,10)||''
+ el('price28').value=Number.isInteger(b?.priceCents)?(b.priceCents/100).toFixed(2).replace('.',','):''
+}
+function purchaseInput28(item){
+ for(const k of ['added','purchased']){
+  const val=el(k+'28').value
+  if(val)item[k]=val
+  else if(typeof item[k]==='string'&&/^\d{4}-\d\d-\d\d/.test(item[k]))delete item[k]
+ }
+ const c=cents28(el('price28').value)
+ if(c!==null)item.priceCents=c
+ else delete item.priceCents
+}
+
 let old=JSON.parse(localStorage.getItem('rayons')||'null')
 let seed=['La Route de l’âme du vin','Japon easy','Cuisine en famille','Mémoires vives','L’Héritage','Metal','Les Légendaires','Bleach','Larousse de poche'].map((title,i)=>({title,spine:'s'+i+'.webp',author:['','','','Edward Snowden','Christopher Paolini','','Patrick Sobral','Tite Kubo',''][i]}))
 let copies=['La Peste','L’Étranger','1984','L’Exil et le Royaume'].map((title,i)=>({title,author:i===2?'George Orwell':'Albert Camus',ed:'Gallimard',co:'Folio',isbn:'978207036'+['0420','0024','8228','0789'][i]}))
 let all=[...seed,...copies,...(old||books).filter(b=>old||b[0]!=='La Peste').map(([title,author])=>({title,author}))].map((b,id)=>({...b,id,demo:!old||id<seed.length+copies.length}))
-let db=JSON.parse(localStorage.getItem('atelier2')||'null')||{all,order:all.map(b=>b.id),widths:[360,300,434],saved:[]}
+let db=JSON.parse(source25||'null')||{all,order:all.map(b=>b.id),widths:[360,300,434],saved:[]}
 for(let b of db.all)if(!b.palette&&coverOf(b)?.endsWith('.jpg')&&!b.cover){let im=new Image;im.onload=()=>{b.palette=dominant(im);draw()};im.src=coverOf(b)}
 let moving=false,pick=null
-function persist(){try{localStorage.setItem('atelier2',JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{window.dispatchEvent(new Event('atelier-full'));el('foot').textContent='Stockage plein. Modifications temporaires uniquement.'}}
+function persist(){try{write25(JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{window.dispatchEvent(new Event('atelier-full'));if(!stale25)el('foot').textContent='Stockage plein. Télécharge une copie avant de quitter.'}}
 function options(){mode.length=5;db.saved.forEach(x=>mode.add(new Option('♡ '+x.name)))}
 options()
 function view(){
+ if(space28!=='library')return {ids:db.all.filter(b=>real28(b)&&spaceOf28(b)===space28).map(b=>b.id).reverse(),widths:[360]}
 let idx=mode.selectedIndex,snap=db.saved[idx-5],key=['','author','title','ed','co'][idx],ids=snap?[...snap.ids,...db.order.filter(i=>!snap.ids.includes(i)&&!db.all[i].decor)]:db.order.slice()
 if(key)ids=ids.filter(i=>!db.all[i].decor);if(key)ids.sort((a,b)=>{let val=i=>(db.all[i][key]||'龥').split(' ').pop();return (key==='author'?val(a):db.all[a][key]||'龥').localeCompare(key==='author'?val(b):db.all[b][key]||'龥','fr')})
 return {ids,widths:snap?.widths||db.widths}}
 function step(n){let a=[...s.children];if(!a.length)return;let stops=a.map(x=>x.offsetLeft-a[0].offsetLeft);let left=n>0?stops.find(x=>x>s.scrollLeft+3):stops.reverse().find(x=>x<s.scrollLeft-3);s.scrollTo({left:left??(n>0?s.scrollWidth:0),behavior:'smooth'})}
 mode.onchange=()=>{moving=false;pick=null;q.value='';draw();s.scrollLeft=0}
-el('move').onclick=()=>{if(!moving&&mode.selectedIndex){if(!confirm('Utiliser cette disposition comme nouveau rangement libre ? Le précédent sera conservé.'))return;let v=view();db.saved.push({name:'Ancien rangement '+(db.saved.length+1),...copyFurniture(db),faces:{...db.faces},ids:db.order,widths:db.widths});Object.assign(db,copyFurniture(settings()));db.faces={...faces()};db.order=v.ids;db.widths=v.widths.slice();options();mode.selectedIndex=0;persist()}moving=!moving;pick=null;q.value='';draw()}
+el('move').onclick=async()=>{if(!moving&&mode.selectedIndex){if(!await ask28('Nouveau rangement libre','Utiliser cette disposition comme nouveau rangement libre ? Le précédent sera conservé.'))return;let v=view();db.saved.push({name:'Ancien rangement '+(db.saved.length+1),...copyFurniture(db),faces:{...db.faces},ids:db.order,widths:db.widths});Object.assign(db,copyFurniture(settings()));db.faces={...faces()};db.order=v.ids;db.widths=v.widths.slice();options();mode.selectedIndex=0;persist()}moving=!moving;pick=null;q.value='';draw()}
 function coverOf(b){return b.cover||(b.hideCover?'':['0420','0024','8228','0789'].some(x=>b.isbn==='978207036'+x)?b.isbn+'.jpg':'')}
 function faces(){let i=mode.selectedIndex;return (db.saved[i-5]||(!i?db:((db.sortViews??={})[i]??={}))).faces??={}}
 function src(b){return faces()[b.id]?coverOf(b):b.spine}
@@ -137,7 +308,8 @@ function highlightBooks(navigate){
  },230)
 }
 function draw(){
-let {ids,widths}=view(),list=ids.map(i=>db.all[i])
+areaUI28()
+let {ids,widths}=view(),list=ids.map(i=>db.all[i]).filter(b=>b&&!b.deleted&&spaceOf28(b)===space28)
 el('forget').hidden=moving||mode.selectedIndex<5
 el('move').closest('aside').classList.toggle('arranging',moving)
 el('addUnit').hidden=!moving
@@ -145,7 +317,7 @@ s.style.paddingTop=moving||(Object.values(settings().labels||{}).some(Boolean))?
 el('addDecor').hidden=!moving;el('removeDecor').hidden=!moving||!db.all[pick]?.decor;el('endPlace').hidden=!moving||pick===null
 let total=list.filter(b=>!b.decor).length
 el('count').textContent=total+' LIVRE'+(total===1?'':'S');s.replaceChildren();moves.replaceChildren();q.disabled=moving;el('move').textContent=moving?'Terminer':'Réorganiser';msg.textContent=moving?(pick===null?'Touche un écriteau pour modifier le meuble, ou un livre pour le déplacer.':'Touche « Placer ici » au-dessus du meuble ou choisis un livre devant lequel placer ta sélection.'):''
-if(!list.length){s.textContent='Aucun résultat';return}
+if(!list.length){s.textContent=space28==='wish'?'Ajoute ici les livres dont tu as envie.':space28==='past'?'Tu retrouveras ici les livres que tu ne possèdes plus.':'Ajoute ton premier livre.';return}
 let blocks=[],k=0
 while(list.length||(k<widths.length)){
 let kit=({360:80,300:50,434:120})[widths[k]]||80,size=kit*3,rows=[]
@@ -162,7 +334,7 @@ if(b.decor)[,W,H]=ornaments[b.decor];if(used+W>limit)break
 row.push({b,H,W});list.shift();used+=W
 }rows.push(row)}
 blocks.push({size,rows,kit});k++}
-if(!mode.selectedIndex&&widths.length<blocks.length){
+if(space28==='library'&&!mode.selectedIndex&&widths.length<blocks.length){
  while(widths.length<blocks.length)widths.push(360)
  persist()
  msg.textContent='Un meuble de 80 cm a été ajouté. Sa largeur se règle dans Réorganiser.'
@@ -297,17 +469,18 @@ function initMedia(b){
 function edit(b){
 begin24();const session24=context24;let saving24=false
 let fields=['t','a','ed','co','isbn','year','edition','height','width','depth','summary'],keys=['title','author','ed','co','isbn','year','edition','height','width','depth','summary'];el('f').reset();resetSearch(b);initMedia(b);el('h').textContent=b?'Fiche du livre':'Ajouter un livre';clearPreview()
-fields.forEach((x,i)=>el(x).value=x==='t'&&b?.pending?'':b?.[keys[i]]||'');prepareCoverButton();el('details').hidden=true;el('f').hidden=false;if(!card24.open)card24.showModal();card24.scrollTop=0;base24=state24()
+fields.forEach((x,i)=>el(x).value=x==='t'&&b?.pending?'':b?.[keys[i]]||'');dates28(b);prepareCoverButton();el('details').hidden=true;el('f').hidden=false;if(!card24.open)card24.showModal();card24.scrollTop=0;base24=state24()
 el('f').onsubmit=async e=>{e.preventDefault();if(saving24||el('f').dataset.searching==='yes')return;saving24=true;try{let requested=valid(el('isbn').value)
 if(requested&&requested!==lastCode&&(!el('t').value.trim()||requested!==valid(b?.isbn))){await lookup();if(!card24.open||session24!==context24||requested!==lastCode||editing!==b)return}
 let item={...b};fields.forEach((x,i)=>item[keys[i]]=el(x).value.trim());if(item.isbn){let code=valid(item.isbn);if(!code){note('ISBN incorrect. Vérifie les chiffres ou efface ce champ.');return}item.isbn=code;if(db.all.some(x=>x.id!==b?.id&&valid(x.isbn||'')===code)){note('Cette édition est déjà dans ta bibliothèque.');hint24();el('hint24').scrollIntoView({block:'center'});return}}
 if(!item.title&&!item.isbn){el('t').focus();note('Indique un ISBN ou un titre.');return}
+try{purchaseInput28(item)}catch(e){note(e.message);el('price28').focus();return}
 item.pending=!item.title
 if(item.pending)item.title='ISBN '+item.isbn
-if(!b&&item.isbn&&lookupTitle24&&item.title&&!item.pending&&!titleMatch24(lookupTitle24,item.title)&&!confirm('Le catalogue indique « '+lookupTitle24+' ». Associer ce numéro à « '+item.title+' » ?'))return
+if(!b&&item.isbn&&lookupTitle24&&item.title&&!item.pending&&!titleMatch24(lookupTitle24,item.title)&&!await ask28('Vérifier le titre','Le catalogue indique « '+lookupTitle24+' ». Associer ce numéro à « '+item.title+' » ?'))return
 if(b&&item.isbn&&item.isbn!==valid(b.isbn)&&!b.pending){
  const reason=lookupTitle24&&!titleMatch24(lookupTitle24,b.title)?'Le catalogue indique « '+lookupTitle24+' » pour « '+b.title+' ».':!lookupTitle24?'Aucun titre trouvé pour ce numéro.':valid(b.isbn)?'Tu vas remplacer un ISBN déjà enregistré.':''
- if(reason&&!confirm(reason+'\nAssocier cet ISBN à cette fiche ?'))return
+ if(reason&&!await ask28('Vérifier l’ISBN',reason+'\nAssocier cet ISBN à cette fiche ?'))return
 }
 if(item.isbn!==valid(b?.isbn)&&item.cover?.startsWith('https:')){delete item.cover;delete item.coverDate}
 assignCover(item)
@@ -330,16 +503,104 @@ if(candidates24.length&&(!b||!b.pending&&norm24(item.title)!==norm24(b.title)||b
  if(!decision||session24!==context24||!card24.open)return
  if(decision.old)return complete24(decision.old,decision.result)
 }
-if(!b){item.id=db.all.length;db.order.unshift(item.id);mode.selectedIndex=0;q.value='';s.scrollLeft=0}
+if(!b){item.id=db.all.length;if(space28==='library')db.order.unshift(item.id);else item.space=space28;mode.selectedIndex=0;q.value='';s.scrollLeft=0}
 if(!b||item.isbn!==b.isbn)delete item.checkedV8
 let map=faces(),prior=map[item.id];map[item.id]=el('face').value==='front'
 db.all[item.id]=item
-try{localStorage.setItem('atelier2',JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{
-map[item.id]=prior;if(b)db.all[item.id]=b;else{db.all.pop();db.order.shift()}
-return alert('Stockage local plein. La fiche reste ouverte. Essaie une image plus petite ou retire une photo.')}
+try{write25(JSON.stringify(db));window.dispatchEvent(new Event('atelier-saved'))}catch{
+map[item.id]=prior;if(b)db.all[item.id]=b;else{db.all.pop();if(space28==='library')db.order.shift()}
+return alert(stale25?'Cet onglet est ancien. Actualise avant de modifier.':'Stockage local plein. La fiche reste ouverte. Essaie une image plus petite ou retire une photo.')}
 el('d').close();draw();if(item.pending)msg.textContent='Livre enregistré avec son ISBN. La recherche reprendra à la prochaine ouverture de sa fiche.'}finally{saving24=false}}
 if(b?.pending)lookup();else if(b)showBook(b)}
-</script><script src="meubles.js?v=22"></script><script>
+</script><script>
+const woods={'Chêne clair':'none','Bouleau ivoire':'saturate(.45) brightness(1.19)','Chêne miel':'saturate(1.32) brightness(.93)','Noyer':'saturate(.85) brightness(.55)','Bois grisé':'saturate(.15) brightness(.91)'}
+for(const name of Object.keys(woods))el('wood').add(new Option(name,name))
+function settings(){
+ if(space28!=='library')return {}
+ let i=mode.selectedIndex
+ return db.saved[i-5]||(!i?db:((db.sortViews??={})[i]??={}))
+}
+function copyFurniture(x){
+ return {labels:{...x.labels},woods:{...x.woods},places:{...x.places}}
+}
+let targetUnit
+function unitDialog(i){
+ targetUnit=i
+ el('unitHeading').textContent=i===db.widths.length?'Ajouter un meuble':'Meuble '+(i+1)
+ el('unitName').value=db.labels?.[i]||''
+ el('unitWidth').value=db.widths[i]||360
+ el('wood').value=db.woods?.[i]||'Chêne clair'
+ el('wood').onchange()
+ el('unit').showModal()
+}
+el('wood').onchange=()=>el('sample').style.filter=woods[el('wood').value]
+el('addUnit').onclick=()=>unitDialog(db.widths.length)
+el('unitForm').onsubmit=e=>{
+ e.preventDefault()
+ let i=targetUnit
+ db.widths[i]=Number(el('unitWidth').value)
+ ;(db.labels??={})[i]=el('unitName').value.trim()
+ ;(db.woods??={})[i]=el('wood').value
+ el('unit').close();persist();draw()
+ s.children[i]?.scrollIntoView({block:'nearest',inline:'center'})
+}
+function groupsOf(blocks){return blocks.map(x=>x.rows.flat().map(y=>y.b.id))}
+function storeGroups(groups){
+ db.places={}
+ groups.forEach((g,i)=>g.forEach(id=>db.places[id]=i))
+ db.order=groups.flat();pick=null;persist();draw()
+}
+function placeAt(blocks,index,before){
+ let groups=groupsOf(blocks).map(g=>g.filter(x=>x!==pick))
+ let g=groups[index]
+ g.splice(before==null?g.length:g.indexOf(before),0,pick)
+ storeGroups(groups)
+}
+function decorateUnit(art,i,blocks){
+ const x=settings(),name=x.labels?.[i]
+ art.style.setProperty('--toneWood',woods[x.woods?.[i]]||'none')
+ let wood=document.createElement('div');wood.className='frameWood';art.append(wood)
+ if(!moving&&!name)return
+ let sign=document.createElement(moving?'button':'div')
+ sign.className='sign'
+ sign.textContent=moving&&pick!==null?'Placer ici':name||(moving?'Meuble '+(i+1)+' ✎':'')
+ sign.title=name||'Meuble '+(i+1)
+ if(moving)sign.onclick=()=>pick===null?unitDialog(i):placeAt(blocks,i)
+ art.append(sign)
+}
+el('save').onclick=()=>{
+ el('layoutName').value='Disposition '+(db.saved.length+1)
+ el('layout').showModal()
+}
+el('layoutForm').onsubmit=e=>{
+ e.preventDefault()
+ let name=el('layoutName').value.trim()
+ if(!name)return
+ if(db.saved.some(x=>x.name.trim().toLowerCase()===name.toLowerCase()))return alert('Ce nom existe déjà. Choisis un autre nom.')
+ let v=view()
+ db.saved.push({name,faces:{...faces()},ids:v.ids,widths:v.widths.slice(),...copyFurniture(settings())})
+ el('layout').close();persist();options();mode.selectedIndex=mode.length-1;mode.onchange()
+}
+let selectedLayout
+el('forget').onclick=()=>{
+ selectedLayout=db.saved[mode.selectedIndex-5]
+ if(!selectedLayout)return
+ el('discardName').textContent='« '+selectedLayout.name+' »'
+ el('discard').showModal()
+}
+el('keep').onclick=()=>el('discard').close()
+el('erase').onclick=()=>{
+ const index=db.saved.indexOf(selectedLayout)
+ if(index<0)return
+ const saved=db.saved.filter(x=>x!==selectedLayout)
+ try{write25(JSON.stringify({...db,saved}))}
+ catch{return alert('Suppression impossible. La disposition est conservée.')}
+ db.saved=saved;window.dispatchEvent(new Event('atelier-saved'));selectedLayout=null
+ el('discard').close();options();mode.selectedIndex=0;mode.onchange()
+ msg.textContent='Disposition supprimée. Tous tes livres sont conservés.'
+}
+
+</script><script>
 const ornaments={
  chat:['Chat',80,52,'<span class="cat"></span>'],
  plante:['Pilea',68,94,`<svg viewBox="0 0 68 94"><path d="M34 70Q39 42 32 14M34 49Q30 27 12 27M35 41Q43 18 55 24M35 58Q48 35 58 45M34 60Q18 41 13 48" stroke="#525e37" fill="none" stroke-width="2"/>
@@ -356,7 +617,7 @@ function createDecor(kind,index){
  db.all.push({id,decor:kind,title:ornaments[kind][0]})
  db.order.splice(index,0,id);return id
 }
-if(!db.decorVersion){createDecor('chat',Math.min(8,db.order.length));db.decorVersion=1;persist()}
+if(!db.decorVersion&&!source25){createDecor('chat',Math.min(8,db.order.length));db.decorVersion=1;persist()}
 el('addDecor').onclick=()=>el('catalog').showModal()
 for(let [kind,[name,w,h,art]] of Object.entries(ornaments)){
  let option=document.createElement('button')
@@ -460,7 +721,7 @@ draw()
 
 // V24 · rapprochements et consultation
 const keys24=['title','author','ed','co','year','edition','height','width','depth','summary','isbn']
-const names24={title:'Titre',author:'Auteur',ed:'Maison d’édition',co:'Collection',year:'Année',edition:'Édition',height:'Hauteur',width:'Largeur',depth:'Épaisseur',summary:'Synopsis',isbn:'ISBN',cover:'Couverture',spine:'Dos'}
+const names24={added:'Date d’ajout',purchased:'Date d’achat',priceCents:'Prix (centimes)',title:'Titre',author:'Auteur',ed:'Maison d’édition',co:'Collection',year:'Année',edition:'Édition',height:'Hauteur',width:'Largeur',depth:'Épaisseur',summary:'Synopsis',isbn:'ISBN',cover:'Couverture',spine:'Dos'}
 const ids24=['t','a','ed','co','year','edition','height','width','depth','summary','isbn']
 function norm24(v){
  return searchText(v).replace(/æ/g,'ae').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
@@ -479,7 +740,7 @@ function match24(item,exclude){
  const code=valid(item.isbn),a=norm24(item.author)
  const matches=[]
  for(const b of db.all){
-  if(!b||b.decor||b.id===exclude?.id)continue
+  if(!real28(b)||b.id===exclude?.id)continue
   const other=valid(b.isbn)
   if(code&&code===other)return [{b,exact:true}]
   if(item.pending||b.pending)continue
@@ -496,6 +757,7 @@ function combine24(book,proposed){
  const left=valid(book.isbn),right=valid(proposed.isbn)
  if(left&&right&&left!==right)throw Error('Éditions différentes')
  const result={...book},added=[]
+ for(const k of ['added','purchased','priceCents'])if(missing24(book[k])&&!missing24(proposed[k])){result[k]=proposed[k];added.push(k)}
  for(const key of keys24){
   if(key==='title'&&proposed.pending)continue
   if((missing24(result[key])||(key==='title'&&result.pending))&&!missing24(proposed[key])){
@@ -516,7 +778,7 @@ function purchase24(b){
  const date=v=>/^\d{4}-\d\d-\d\d/.test(v)?v.slice(0,10).split('-').reverse().join('/'):String(v)
  const items=[]
  if(b.added)items.push('Ajout le '+date(b.added))
- if(b.purchased&&b.purchased!==b.added)items.push('Achat le '+date(b.purchased))
+ if(b.purchased)items.push('Achat le '+date(b.purchased))
  if(Number.isInteger(b.priceCents))items.push((b.priceCents/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}))
  return items.join(' · ')
 }
@@ -526,11 +788,11 @@ function describe24(b){
 const card24=el('d'),form24=el('f'),choice24=el('choice24')
 let base24='',lookupTitle24='',context24=0,waiting24=null
 function state24(){
- return JSON.stringify([...ids24.map(k=>el(k).value.trim()),el('face').value,manual?chosenShade:'',media?.cover!==undefined,media?.spine!==undefined,foundCover||''])
+ return JSON.stringify([...ids24.map(k=>el(k).value.trim()),...['added28','purchased28','price28'].map(k=>el(k).value),el('face').value,manual?chosenShade:'',media?.cover!==undefined,media?.spine!==undefined,foundCover||''])
 }
 function dirty24(){return !form24.hidden&&(loading>0||state24()!==base24)}
-function leave24(){
- if(!dirty24()||confirm('Quitter la fiche et abandonner les modifications non enregistrées ?'))card24.close()
+async function leave24(){
+ if(!dirty24()||await ask28("Quitter la fiche ?",'Quitter la fiche et abandonner les modifications non enregistrées ?'))card24.close()
 }
 function outside24(dialog,e){
  const r=dialog.getBoundingClientRect()
@@ -563,6 +825,7 @@ function begin24(){
  el('catalog24').hidden=true
 }
 function details24(b){
+ actions28(b)
  const p=el('data24');p.replaceChildren()
  const rows=[['Collection',b.co],['Édition',b.edition],['ISBN',b.isbn],['Inventaire',purchase24(b)]]
  for(const [label,value] of rows)if(value){
@@ -590,15 +853,15 @@ function hint24(){
  if(matches[0].exact){
   const b=matches[0].b
   line24(box,'strong','ISBN déjà enregistré')
-  line24(box,'p',b.title+(b.author?' · '+b.author:''))
+  line24(box,'p',b.title+(b.author?' · '+b.author:'')+' · '+spaces28[spaceOf28(b)])
   button24(box,'Ouvrir cette fiche',()=>jump24(b))
  }else{
   line24(box,'strong',matches.length===1?'Titre proche · '+matches[0].b.title:matches.length+' titres proches dans la bibliothèque')
   line24(box,'p',editing?'Tu pourras vérifier avant de valider.':'Tu pourras comparer les fiches avant de valider.')
  }
 }
-function jump24(b){
- if((loading||manual&&chosenShade!==editing?.tint||el('face').value!==(editing&&faces()[editing.id]?'front':'back')||media?.spine!==undefined||media?.cover!==undefined||ids24.some((k,i)=>k!=='isbn'&&el(k).value.trim()!==String(editing?.[keys24[i]]||'')&&el(k).value!==filled[k]))&&!confirm('Ouvrir l’autre fiche et abandonner les modifications en cours ?'))return
+async function jump24(b){
+ if((loading||['added28','purchased28','price28'].some(k=>el(k).value)||manual&&chosenShade!==editing?.tint||el('face').value!==(editing&&faces()[editing.id]?'front':'back')||media?.spine!==undefined||media?.cover!==undefined||ids24.some((k,i)=>k!=='isbn'&&el(k).value.trim()!==String(editing?.[keys24[i]]||'')&&el(k).value!==filled[k]))&&!await ask28('Ouvrir cette fiche ?','Ouvrir l’autre fiche et abandonner les modifications en cours ?'))return
  edit(b)
 }
 function line24(parent,tag,text){const child=document.createElement(tag);child.textContent=text;parent.append(child);return child}
@@ -618,7 +881,7 @@ function compare24(item,b,matches){
  for(const m of matches){
   const old=m.b,card=document.createElement('div')
   card.className='candidate24';panel.append(card)
-  line24(card,'small','DANS MA BIBLIOTHÈQUE')
+  line24(card,'small',spaces28[spaceOf28(old)].toUpperCase())
   line24(card,'h3',old.title);line24(card,'p',describe24(old))
   if(m.different){line24(card,'p','ISBN différents. Les deux éditions resteront séparées.');continue}
   if(b)continue
@@ -642,7 +905,7 @@ function compare24(item,b,matches){
 function complete24(old,item){
  if(db.all[old.id]!==old){alert('La fiche a changé. Vérifie les informations puis réessaie.');return}
  db.all[old.id]=item
- try{localStorage.setItem('atelier2',JSON.stringify(db))}
+ try{write25(JSON.stringify(db))}
  catch{db.all[old.id]=old;alert('Espace insuffisant. Ta fiche d’origine est conservée.');return}
  window.dispatchEvent(new Event('atelier-saved'));card24.close();draw()
  msg.textContent='« '+item.title+' » · Fiche complétée, sans ajouter de livre.'
@@ -920,19 +1183,64 @@ el('shot').onchange=async e=>{
  el('isbn').value=code;changed();await lookup()
  }catch{if(id===epoch){epoch++;busy(false);note('Lecture impossible. Reprends la photo de près, sans reflet, ou saisis l’ISBN.')}}}
 
-</script><script src="camera.js"></script><dialog id="backupPanel" aria-labelledby="backupTitle">
-<h2 id="backupTitle">Sauvegarde</h2>
-<p id="backupInfo"></p>
-<p>Le fichier contient tes fiches, tes photos recadrées et tes rangements. Garde-le dans un dossier privé, hors du site public.</p>
-<button class="green" id="downloadCopy">Télécharger une copie</button>
-<hr style="border:0;border-top:1px solid #ccc9ba;margin:22px 0">
-<button id="chooseCopy">Restaurer une sauvegarde…</button>
+</script><script src="camera.js"></script><style>
+#backupPanel,#syncPanel{box-sizing:border-box;width:min(480px,95vw);padding:24px;color:#2d4037;max-height:90dvh;overscroll-behavior:contain}
+.v25 header{gap:12px;align-items:center;margin:0 0 15px}
+.v25 header button{padding:7px 12px;font-size:13px}
+.v25 h2{font:30px/1.05 Georgia,serif;letter-spacing:-.03em;margin:0}
+.v25 h3{margin:18px 0 8px;font-size:16px}
+.v25 p{line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+.v25 button{padding:10px 15px;white-space:normal;font-size:14px}
+.v25 button:disabled{opacity:.55}
+.v25 .pair25{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.v25 .stat25,.v25 .compare25{padding:14px;background:#e8eee6;border-radius:12px;margin:12px 0;line-height:1.5;font-variant-numeric:tabular-nums}
+.v25 .stat25:empty,.v25 .compare25:empty{display:none}
+.v25 .compare25{background:#f2ecde}
+.v25 .compare25 p{margin:0 0 9px}
+.v25 .compare25 p:last-child{margin:0}
+.v25 .sub25{color:#566155;font-size:13px}
+.v25 .hist25{padding:12px 0;border-top:1px solid #dcd5c4}
+.v25 .hist25 p{margin:0 0 6px}
+.v25 .hist25 button{padding:6px 12px;font-size:13px;margin:4px 5px 0 0}
+.v25 #syncSecret{box-sizing:border-box;margin-bottom:0}
+.v25 .em25{display:block;color:#734522}
+.v25 [hidden]{display:none!important}
+#test25{max-width:680px;margin:18px auto 26px;text-align:center;line-height:1.5}
+#test25 p{margin:6px auto 12px;max-width:520px;font-size:14px}
+#test25 button{font-size:14px}
+@media(max-width:500px){#backupPanel,#syncPanel{padding:18px}.v25 h2{font-size:25px}}
+</style>
+<dialog class="v25" id="backupPanel" aria-labelledby="backupTitle">
+<header><h2 id="backupTitle">Sauvegarde</h2><button onclick="this.closest('dialog').close()">Fermer</button></header>
+<p id="backupInfo" class="stat25"></p>
+<p>La copie contient les fiches, les photos recadrées et les rangements. Les couvertures en ligne restent des liens. Garde ce fichier dans un dossier privé.</p>
+<div class="pair25"><button class="green" id="downloadCopy">Télécharger une copie</button><button id="chooseCopy">Restaurer un fichier</button></div>
 <input hidden id="backupFile" type="file" accept=".json,application/json">
+<div id="preview25" class="compare25"></div>
 <p role="status" id="backupStatus"></p>
-<button id="applyCopy" class="green" hidden>Remplacer ma bibliothèque</button>
-<form method="dialog" style="margin-top:16px"><button>Fermer</button></form>
+<div class="pair25"><button id="applyCopy" class="green" hidden>Confirmer la restauration</button><button id="abort25" hidden>Annuler</button></div>
+<h3>Copies de secours</h3>
+<p class="sub25">Avant de remplacer une version, une copie est conservée ici. Les trois dernières sont disponibles dans ce navigateur. Effacer les données du site les supprimera.</p>
+<div id="history25"></div>
 </dialog>
-<script>
+<dialog class="v25" id="syncPanel" aria-labelledby="syncTitle">
+<header><h2 id="syncTitle">Synchronisation</h2><button onclick="this.closest('dialog').close()">Fermer</button></header>
+<p class="stat25" id="syncInfo" aria-live="polite"></p>
+<p class="sub25" id="last25"></p>
+<div id="syncLogin">
+<p>Pour retrouver tes livres sur tes appareils, utilise le dépôt privé <b>bibliotheque-perso-data</b> du compte elysana.</p>
+<label>Clé GitHub limitée à ce dépôt<input id="syncSecret" type="password" autocomplete="off" spellcheck="false"></label>
+<p class="sub25">La clé reste dans cet onglet jusqu’à sa fermeture ou son actualisation. Elle ne figure dans aucune copie.</p>
+<button id="syncStart" class="green">Activer la synchronisation</button>
+</div>
+<div id="syncConflict" hidden>
+<div id="diff25" class="compare25"></div>
+<p>Choisis la version complète à conserver sur les deux appareils. Une copie de secours de la version écartée sera disponible dans Sauvegarde.</p>
+<div class="pair25"><button id="syncLocalCopy">Télécharger cette version</button><button id="syncRemoteCopy">Télécharger la version distante</button></div>
+<div class="pair25"><button class="green" id="syncPull">Garder la version distante</button><button id="syncPush">Garder celle de cet appareil</button></div>
+</div>
+<div id="syncControls" hidden><div class="pair25"><button id="syncNow">Vérifier maintenant</button><button id="syncStop">Déconnecter</button></div></div>
+</dialog><script>
 ;(()=>{
 const panel=el('backupPanel'),file=el('backupFile'),status=el('backupStatus'),apply=el('applyCopy')
 let pending=null,previous=null
@@ -956,97 +1264,174 @@ function unpack(text){
   for(const k of ['places','labels','woods','faces'])if(v[k]!=null)check(typeof v[k]==='object')
  }
  layout(d);check(ids(d.order))
+ const indexed=new Set(d.order)
+ check(d.all.every((b,i)=>record(b)&&(b.decor||(b.deleted?!indexed.has(i):Object.hasOwn(spaces28,spaceOf28(b))&&indexed.has(i)===(spaceOf28(b)==='library')))))
+ if(d.sortViews)for(const x of Object.values(d.sortViews))if(x!=null)check(record(x)&&(!x.faces||typeof x.faces==='object'))
  for(const [i,b] of d.all.entries()){
   check(record(b)&&b.id===i&&typeof b.title==='string')
+  if(real28(b))check(b.title.trim().length>0)
+  for(const k of ['isbn','year','height','width','depth','summary','edition','added'])if(b[k]!=null)check(['string','number'].includes(typeof b[k]))
+  if(b.priceCents!=null)check(Number.isSafeInteger(b.priceCents)&&b.priceCents>=0)
   if(b.decor)check(Object.hasOwn(ornaments,b.decor))
   for(const k of ['title','ed','co','author'])if(b[k]!=null)check(typeof b[k]==='string')
+  for(const u of [b.cover,b.spine])if(u&&typeof u==='string'&&u.startsWith('https:'))check(!!coverSource(u))
   for(const u of [b.cover,b.spine])if(u)check(typeof u==='string'&&/^(data:image\/(jpeg|jpg|webp|png);base64,|https:\/\/|s\d+\.webp$|\d{13}\.jpg$)/i.test(u))
  }
  for(const v of d.saved){layout(v);check(ids(v.ids)&&typeof v.name==='string')}
  return doc
 }
-function countBooks(d){return d.order.filter(i=>!d.all[i].decor).length}
+function countBooks(d){return d.all.filter(real28).length}
 function download(data){
  const content=pack(data)
  unpack(content)
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([content],{type:'application/json'}))
- link.download='Bibliotheque-'+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json'
+ link.download='Bibliotheque-'+new Date().toISOString().slice(0,23).replaceAll(':','-')+'.json'
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-window.libraryBackup={pack,unpack,download,countBooks};function reset(){pending=null;apply.hidden=true;status.textContent='';file.value=''}
-el('backupOpen').onclick=()=>{
- reset();el('backupInfo').textContent=countBooks(db)+' livres · '+db.saved.length+' dispositions enregistrées'
- panel.showModal()
+
+let connection
+function openHistory(){
+ return connection??=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('bibliotheque-copies-v25',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('copies',{keyPath:'id',autoIncrement:true})
+  req.onerror=req.onblocked=()=>reject(Error('Historique indisponible.'))
+  req.onsuccess=()=>{req.result.onversionchange=()=>{req.result.close();connection=null};resolve(req.result)}
+ })
 }
+async function archive(record){
+ const database=await openHistory()
+ return new Promise((resolve,reject)=>{
+  const tx=database.transaction('copies',record?'readwrite':'readonly')
+  const store=tx.objectStore('copies')
+  if(record)store.add(record)
+  const list=store.getAll()
+  tx.onabort=()=>reject(Error('Espace insuffisant pour la copie de secours.'))
+  list.onsuccess=()=>{if(record)for(const item of list.result.slice(0,-3))store.delete(item.id)}
+  tx.oncomplete=()=>resolve(list.result.slice(-3).reverse())
+ })
+}
+
+
+function stats(data){
+ let photos=0
+ for(const b of data.all)for(const k of ['cover','spine'])if(b[k]?.startsWith('data:image/'))photos++
+ return {books:countBooks(data),photos,layouts:data.saved.length}
+}
+function describe(data){
+ const {books,photos,layouts}=stats(data),plural=n=>n===1?'':'s'
+ return books+' livre'+plural(books)+' · '+photos+' photo'+plural(photos)+' · '+layouts+' disposition'+plural(layouts)+' enregistrée'+plural(layouts)
+}
+function dated(date){return new Date(date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}
+function compare(box,a,b,name,when){
+ box.replaceChildren()
+ const p=(label,value)=>{const row=line24(box,'p','');line24(row,'strong',label);row.append(document.createElement('br'),value)}
+ p('Cet appareil',describe(a));p(name+(when?' · '+dated(when):''),describe(b))
+ const getBooks=d=>d.all.filter(real28)
+ const identity=b=>valid(b.isbn)||norm24(b.title)+' / '+norm24(b.author)
+ const aa=getBooks(a),bb=getBooks(b)
+ function extra(x,y){
+  const pool=new Map()
+  for(const book of y){const k=identity(book);pool.set(k,(pool.get(k)||0)+1)}
+  return x.filter(book=>{const k=identity(book);if(!pool.get(k))return true;pool.set(k,pool.get(k)-1);return false})
+ }
+ const sample=books=>books.slice(0,3).map(b=>b.title).join(' · ')+(books.length>3?'…':'')
+ const left=extra(aa,bb),right=extra(bb,aa)
+ if(left.length)p('Uniquement ici selon les références ('+left.length+')',sample(left))
+ if(right.length)p('Uniquement dans la copie ('+right.length+')',sample(right))
+ if(!left.length&&!right.length){
+  const map=new Map(aa.map(b=>[identity(b),b]))
+  const changed=bb.filter(b=>JSON.stringify(map.get(identity(b)))!==JSON.stringify(b))
+  if(changed.length)p('Fiches différentes',sample(changed))
+  else p('Même liste de livres','Les rangements ou les réglages peuvent différer.')
+ }
+}
+function validated(data){return unpack(pack(data)).data}
+async function protect(data,label){
+ const text=pack(data);unpack(text)
+ try{await archive({label,text})}catch{throw Error('Copie de secours impossible. Remplacement annulé. Vérifie le stockage du navigateur.')}
+}
+function install(data){
+ space28='library'
+ db=data;dosCache.clear();options();mode.selectedIndex=0;moving=false;pick=null;q.value='';s.scrollLeft=0;draw()
+}
+const preview=el('preview25'),cancel=el('abort25'),historyBox=el('history25')
+let ticket=0
+function reset(){
+ ticket++;pending=null;apply.hidden=cancel.hidden=true;status.textContent='';file.value='';preview.replaceChildren()
+}
+function info(){
+ el('backupInfo').textContent=describe(db)+' · '+(new Blob([pack(db)]).size/1048576).toLocaleString('fr-FR',{maximumFractionDigits:2})+' Mo'
+}
+function offer(doc){
+ ok25()
+ previous=source25
+ const data=doc.data
+ if(JSON.stringify(data)===JSON.stringify(db)){reset();status.textContent='Cette copie est identique à la bibliothèque actuelle.';return}
+ pending=data;compare(preview,db,pending,'Copie à restaurer',doc.date)
+ status.textContent='Cette copie remplacera la bibliothèque sur cet appareil. La synchronisation sera désactivée. Tu pourras revenir en arrière.'
+ apply.hidden=cancel.hidden=false
+ preview.scrollIntoView({block:'nearest'})
+}
+async function history(){
+ historyBox.textContent='Chargement…'
+ try{
+  const list=await archive();historyBox.replaceChildren()
+  if(!list.length)historyBox.textContent='Aucun remplacement pour le moment.'
+  for(const entry of list){
+   const doc=unpack(entry.text)
+   const card=line24(historyBox,'div','');card.className='hist25'
+   line24(card,'strong',entry.label+' · '+dated(doc.date));line24(card,'p',describe(doc.data))
+   button24(card,'Comparer et restaurer',()=>{if(restoring25)return;reset();try{offer(doc)}catch(e){status.textContent=e.message}})
+   button24(card,'Télécharger',()=>download(doc.data))
+  }
+ }catch{historyBox.textContent='Historique indisponible. Le téléchargement reste possible.'}
+}
+dismiss24(panel,()=>{if(!restoring25)panel.close()})
+el('backupOpen').onclick=()=>{
+ if(moving){msg.textContent='Termine le rangement avant de gérer les sauvegardes.';return}
+ reset();info();history();panel.showModal();panel.scrollTop=0
+}
+panel.onclose=()=>{if(!panel.open)reset()}
+cancel.onclick=reset
 el('downloadCopy').onclick=()=>{
  try{download(db);status.textContent='Téléchargement demandé. Vérifie ton dossier Téléchargements.'}
  catch{status.textContent='Impossible de préparer la copie. Tes données sont intactes.'}
 }
 el('chooseCopy').onclick=()=>{reset();file.click()}
 file.onchange=async()=>{
- const f=file.files[0];if(!f)return
+ const selected=file.files[0];if(!selected)return
+ const token=++ticket
  try{
-  const doc=unpack(await f.text())
-  if(file.files[0]!==f)return
-  pending=doc.data;previous=localStorage.getItem('atelier2')
-  status.textContent='Copie du '+new Date(doc.date).toLocaleString('fr-FR')+' · '+countBooks(pending)+' livres. La restauration remplacera les données de ce navigateur. Une copie de la version actuelle sera téléchargée avant remplacement.'
-  apply.hidden=false
- }catch{reset();status.textContent='Fichier invalide ou incompatible. Aucun changement.'}
+  const doc=unpack(await selected.text())
+  if(ticket!==token||!panel.open)return
+  offer(doc)
+ }catch{if(token===ticket){reset();status.textContent='Fichier invalide, incompatible ou bibliothèque modifiée. Aucun changement.'}}
 }
-apply.onclick=()=>{
- if(!pending)return
- if(localStorage.getItem('atelier2')!==previous){reset();status.textContent='La bibliothèque a changé. Recharge la page avant de réessayer.';return}
+apply.onclick=async()=>{
+ if(!pending||restoring25)return
+ const token=ticket,target=pending
  try{
-  download(db)
-  localStorage.setItem('atelier2',JSON.stringify(pending))
- }catch{status.textContent='Restauration impossible. Vérifie l’espace disponible. La bibliothèque actuelle est conservée.';return}
- location.reload()
+  ok25()
+  if(previous!==source25)throw Error('La bibliothèque a changé. Relance la comparaison.')
+  if(window.sync25?.busy())throw Error('Une synchronisation est en cours. Réessaie dans un instant.')
+  restoring25=true;apply.disabled=cancel.disabled=el('chooseCopy').disabled=true
+  await protect(db,'Avant restauration')
+  if(!panel.open||ticket!==token||source25!==previous)throw Error('Restauration annulée.')
+  ok25();window.sync25?.stop()
+  storage25.removeItem(stamp25)
+  write25(JSON.stringify(target))
+  blocked25=false;reset();install(target);info();history()
+  status.textContent='Restauration terminée. La synchronisation reste désactivée.'
+ }catch(e){status.textContent=e.name==='QuotaExceededError'?'Stockage plein. La bibliothèque actuelle est conservée.':e.message}
+ finally{restoring25=false;apply.disabled=cancel.disabled=el('chooseCopy').disabled=false}
 }
+window.libraryBackup={pack,unpack,download,countBooks,describe,compare,protect,install,validated,stats,dated}
 })()
-</script><dialog id="syncPanel" aria-labelledby="syncTitle">
-<h2 id="syncTitle">Synchronisation</h2>
-<p>Compte elysana · dépôt privé bibliotheque-perso-data</p>
-<p id="syncInfo" aria-live="polite"></p>
-<div id="syncLogin">
-<label>Clé GitHub limitée au dépôt privé
-<input id="syncSecret" type="password" autocomplete="off" spellcheck="false"></label>
-<p>La clé reste dans cet onglet jusqu’à sa fermeture ou son actualisation. Utilise uniquement ton appareil personnel.</p>
-<button id="syncStart" class="green">Activer la synchronisation</button>
-</div>
-<div id="syncControls" hidden>
-<button id="syncNow" class="green">Synchroniser maintenant</button>
-<button id="syncStop">Déconnecter</button>
-</div>
-<p>En cas de conflit, sauvegarde les deux versions avant de choisir celle à conserver.</p>
-<div id="syncConflict" hidden>
-<button id="syncLocalCopy">Télécharger la copie locale</button>
-<button id="syncRemoteCopy">Télécharger la copie distante</button>
-<button id="syncPull">Garder la version distante</button>
-<button id="syncPush">Garder la version locale</button>
-</div>
-<form method="dialog" style="margin-top:16px"><button>Fermer</button></form>
-</dialog>
-<script>
+
+</script><script>
 ;(()=>{
 const panel=el('syncPanel'),secret=el('syncSecret'),open=el('syncOpen')
-const base='https://api.github.com/repos/elysana/bibliotheque-perso-data'
-const file='bibliotheque-v1.json',key='atelier2',stamp='elysana.sync.v1'
-let auth='',busy=false,timer,conflict=null,epoch=0,stale=false,blocked=false
-function state(title,detail){
- open.textContent=title
- el('syncInfo').textContent=detail
- el('syncLogin').hidden=!!auth
- el('syncControls').hidden=!auth
- el('syncConflict').hidden=!conflict
-}
-const read=()=>localStorage.getItem(key)
-function plan(last,hash,sha){
- if(!sha)return last?'missing':'create'
- if(!last)return 'compare'
- if(last.sha===sha)return last.hash===hash?'same':'push'
- return last.hash===hash?'pull':'compare'
-}
 async function digest(text){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
  return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')
@@ -1057,117 +1442,431 @@ function encode(text){
  for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384))
  return btoa(raw)
 }
+const base='https://api.github.com/repos/elysana/bibliotheque-perso-data'
+const file='bibliotheque-v1.json',key='atelier2',stamp='elysana.sync.v1'
 async function api(path,body){
  if(!auth)throw Error('Connexion requise.')
  const r=await fetch(base+path,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+auth,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)})
  if(!r.ok)throw Error(({401:'Clé expirée ou incorrecte.',403:'Autorisation insuffisante ou limite GitHub atteinte.',404:'Dépôt privé ou branche main inaccessible.',409:'Nouvelle modification distante. Relance la synchronisation.',422:'GitHub a refusé la mise à jour.'})[r.status]||'GitHub indisponible.')
  return r.json()
 }
-function pause(){return moving||[...document.querySelectorAll('dialog[open]')].some(d=>d!==panel)}
+
+
+const bk=window.libraryBackup
+let auth='',busy=false,timer,conflict=null,epoch=0,queued=false
+const read=()=>storage25.getItem(key25)
+const last=()=>JSON.parse(storage25.getItem(stamp25)||'null')
+function state(title,detail){
+ open.textContent=title
+ el('syncInfo').textContent=detail
+ el('syncLogin').hidden=!!auth
+ el('syncControls').hidden=!auth
+ el('syncConflict').hidden=!conflict
+ let time
+ try{time=last()?.date}catch{}
+ el('last25').textContent=time?'Dernière vérification réussie le '+bk.dated(time):'Aucune synchronisation vérifiée sur cet appareil.'
+}
+function plan(last,hash,sha){
+ if(!sha)return last?'missing':'create'
+ if(!last)return 'compare'
+ if(last.sha===sha)return last.hash===hash?'same':'push'
+ return last.hash===hash?'pull':'compare'
+}
+function pause(){return areaBusy28||restoring25||moving||[...document.querySelectorAll('dialog[open]')].some(d=>d!==panel)}
 function schedule(){
- if(!auth||blocked||conflict||stale)return
- clearTimeout(timer)
- state('En attente','Modifications enregistrées sur cet appareil.')
+ if(!auth||blocked25||stale25)return
+ clearTimeout(timer);queued=true
+ if(conflict){conflict=null;state('À comparer','Les données ont changé. Nouvelle comparaison en attente.')}
+ else if(!busy)state('En attente','Enregistré ici. Envoi à la fermeture de la fiche ou à la fin du rangement.')
  timer=setTimeout(()=>run(),2200)
 }
-function saved(){schedule()}
-function savedFailed(){
- blocked=true
- state('Stockage plein','Synchronisation suspendue. Télécharge une sauvegarde avant de quitter.')
-}
-window.addEventListener('atelier-saved',saved)
-window.addEventListener('atelier-full',savedFailed)
+window.addEventListener('atelier-saved',schedule)
+window.addEventListener('atelier-full',()=>{
+ blocked25=true;conflict=null;clearTimeout(timer)
+ state('À sauvegarder','Enregistrement local impossible. Télécharge une copie avant de quitter.')
+})
 window.addEventListener('storage',e=>{
- if(e.key===key||e.key===null){
-  stale=true;state('Actualiser','Une autre fenêtre a modifié la bibliothèque. Recharge la page.')
+ if(e.key===key25||e.key===null){
+  stale25=true;conflict=null;clearTimeout(timer)
+  state('Actualiser','La bibliothèque a changé dans un autre onglet. Actualise cette page avant de continuer.')
  }
 })
+document.addEventListener('close',()=>{if(queued&&!pause())schedule()},true)
+function activeButtons(){
+ for(const id of ['syncPush','syncPull','syncNow','syncStart','syncStop'])el(id).disabled=busy
+}
 async function run(choice=''){
- if(!auth||busy||stale||blocked||(!choice&&conflict)||pause())return
+ if(!auth||stale25||blocked25||(!choice&&conflict))return
+ if(busy||pause()){if(!choice)queued=true;return}
  if(!navigator.onLine){state('Hors connexion','Reprise automatique au retour du réseau.');return}
- busy=true
- const session=epoch
- clearTimeout(timer)
- state('Synchronisation…','Vérification des deux versions…')
+ busy=true;activeButtons();queued=false
+ const session=epoch;clearTimeout(timer)
+ state('Synchronisation…','Comparaison des deux versions en cours.')
  try{
-  const local=read(),last=JSON.parse(localStorage.getItem(stamp)||'null')
-  if(!local)throw Error('Aucune sauvegarde locale disponible.')
-  const data=JSON.parse(local),hash=await digest(local)
+  ok25()
+  const local=read(),marker=last()
+  if(!local)throw Error('Enregistre une première modification ou restaure une copie avant de synchroniser.')
+  const data=bk.validated(JSON.parse(local)),hash=await digest(local)
   const guard=()=>{
-   if(session!==epoch||stale||blocked||pause()||read()!==local)throw Error('Changement local en cours. Réessaye après la modification.')
+   ok25()
+   if(session!==epoch||blocked25||read()!==local||pause())throw Error('Une modification est en cours. Relance la vérification après la fermeture de la fiche.')
   }
   guard()
   const repo=await api('')
-  if(repo.private!==true||repo.full_name.toLowerCase()!=='elysana/bibliotheque-perso-data')throw Error('Envoi bloqué. Vérifie que le dépôt est privé.')
+  if(repo.private!==true||repo.full_name?.toLowerCase()!=='elysana/bibliotheque-perso-data')throw Error('Envoi bloqué. Vérifie que le dépôt est privé.')
   guard()
-  const files=await api('/contents?ref=main')
-  if(!Array.isArray(files)||files.length>=1000)throw Error('Liste distante inaccessible.')
-  let sha=files.find(v=>v.name===file)?.sha
-  guard()
-  let action=plan(last,hash,sha)
+  const getSha=async()=>{
+   const files=await api('/contents?ref=main')
+   if(!Array.isArray(files)||files.length>=1000)throw Error('Liste distante inaccessible.')
+   const entry=files.find(v=>v.name===file)
+   if(entry&&(!entry.sha||entry.type!=='file'))throw Error('Fichier distant incompatible.')
+   return entry?.sha
+  }
+  let sha=await getSha();guard()
+  let action=plan(marker,hash,sha)
   if(choice){
    if(!conflict||conflict.sha!==sha||conflict.hash!==hash){conflict=null;throw Error('Une version a changé. Relance la comparaison.')}
    action=choice
   }
   if(action==='missing')throw Error('Copie distante introuvable. Aucun envoi effectué.')
-  let finalHash=hash
+  let finalHash=hash,finalData=data
+  const less=(a,b)=>a.books<b.books||a.photos<b.photos||a.layouts<b.layouts
+  if(action==='push'&&!choice&&(!marker.stats||less(bk.stats(data),marker.stats)))action='compare'
   if(action==='pull'||action==='compare'){
    const blob=await api('/git/blobs/'+sha)
    if(blob.sha!==sha||blob.encoding!=='base64')throw Error('Lecture distante impossible.')
    const text=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(blob.content),c=>c.charCodeAt(0)))
-   const remote=window.libraryBackup.unpack(text).data
-   const raw=JSON.stringify(remote)
-   const remoteHash=await digest(raw)
+   const doc=bk.unpack(text),remote=doc.data
+   const raw=JSON.stringify(remote),remoteHash=await digest(raw)
    guard()
-   if(remoteHash!==hash&&action==='compare'){
+   if(remoteHash!==hash&&!choice&&(action==='compare'||less(bk.stats(remote),bk.stats(data)))){
     conflict={remote,data,sha,hash}
-    state('Comparer','Deux versions différentes. Sur cet appareil : '+libraryBackup.countBooks(data)+' livres. Sur GitHub : '+libraryBackup.countBooks(remote)+' livres. Aucune version écrasée.')
+    bk.compare(el('diff25'),data,remote,'Copie distante',doc.date)
+    state('Comparer','Les versions diffèrent. Aucune modification tant que tu n’as pas choisi.')
     return
    }
    if(remoteHash!==hash){
-    if(choice)libraryBackup.download(data)
-    localStorage.setItem(key,raw)
-    db=remote;dosCache.clear();options();mode.selectedIndex=0;pick=null;draw()
-    finalHash=remoteHash
+    await bk.protect(data,'Avant réception')
+    guard()
+    if(await getSha()!==sha){conflict=null;throw Error('La copie distante a changé. Relance la comparaison.')}
+    guard()
+    storage25.removeItem(stamp25);write25(raw)
+    finalHash=remoteHash;finalData=remote
+    conflict=null;bk.install(remote)
    }
   }else if(action==='push'||action==='create'){
-   const packed=libraryBackup.pack(data)
-   libraryBackup.unpack(packed)
-   if(action==='create'&&!confirm('Créer la première copie dans bibliotheque-perso-data avec les livres de cet appareil, les photos et les rangements ?')){disconnect();return}
-   if(choice)libraryBackup.download(conflict.remote)
+   const packed=bk.pack(data)
+   if(action==='create'&&!await ask28('Première synchronisation','Créer une première copie privée avec les livres, les photos et les rangements de cet appareil ?')){disconnect();return}
+   if(choice)await bk.protect(conflict.remote,'Avant envoi')
    guard()
    const result=await api('/contents/'+file,{message:'Synchronisation de la bibliothèque',branch:'main',content:encode(packed),...(sha?{sha}:{})})
-   sha=result.content.sha
+   sha=result.content?.sha
+   if(!sha)throw Error('Envoi à vérifier. Relance la comparaison.')
+   if(session!==epoch||stale25||blocked25)return
+   if(await getSha()!==sha){conflict=null;throw Error('La version distante a changé. Vérifie à nouveau.')}
   }
-  if(session!==epoch)return
-  localStorage.setItem(stamp,JSON.stringify({sha,hash:finalHash}))
+  if(session!==epoch||stale25||blocked25)return
+  ok25()
+  storage25.setItem(stamp25,JSON.stringify({sha,hash:finalHash,date:new Date().toISOString(),stats:bk.stats(finalData)}))
   conflict=null
-  if(read()!==local&&finalHash===hash){schedule();return}
-  state('Synchronisé','Dernière vérification à '+new Date().toLocaleTimeString('fr-FR')+'.')
+  if(await digest(read())!==finalHash){queued=true;return}
+  const recap=choice==='pull'?'Copie reçue. ':choice==='push'?'Copie de cet appareil conservée. ':'Versions identiques. '
+  state('Synchronisé',recap+bk.describe(finalData)+'.')
+  if(choice){note28(recap+bk.describe(finalData)+'. Copie précédente dans Sauvegarde.');el('syncInfo').scrollIntoView({block:'nearest'})}
  }catch(e){
-  if(session===epoch&&!blocked&&!stale)state('À vérifier',e instanceof TypeError?'Connexion impossible. Vérifie le réseau et les données.':e.message)
- }finally{busy=false}
+  if(session===epoch&&!blocked25&&!stale25){
+   let reason=e.name==='QuotaExceededError'?'Stockage plein. Vérifie l’espace disponible.':e.name==='TimeoutError'?'Délai dépassé. Relance la vérification.':e instanceof TypeError?'Connexion impossible. Vérifie le réseau et les données.':e.message||'Copie invalide. Vérifie les données.'
+   state('À vérifier',reason)
+  }
+ }finally{busy=false;activeButtons();if(queued&&!conflict)schedule()}
 }
 function disconnect(){
- epoch++;auth='';conflict=null;clearTimeout(timer);secret.value=''
+ epoch++;auth='';conflict=null;queued=false;clearTimeout(timer);secret.value=''
  state('Synchroniser','Synchronisation désactivée. Les données restent sur cet appareil.')
 }
-open.onclick=()=>panel.showModal()
+window.sync25={stop:disconnect,busy:()=>busy}
+dismiss24(panel,()=>panel.close())
+open.onclick=()=>{
+ if(moving){msg.textContent='Termine le rangement avant de synchroniser.';return}
+ panel.showModal();panel.scrollTop=0
+}
 panel.onclose=()=>{secret.value=''}
 el('syncStart').onclick=()=>{
  if(!/^github_pat_[A-Za-z0-9_]+$/.test(secret.value.trim())){secret.value='';state('Synchroniser','Utilise une clé GitHub à permissions limitées.');return}
- if(busy||blocked||stale)return
- auth=secret.value.trim();secret.value='';run()
+ if(busy||blocked25||stale25)return
+ auth=secret.value.trim();secret.value='';return run()
 }
 el('syncStop').onclick=disconnect
-el('syncNow').onclick=()=>{if(!busy){conflict=null;run()}}
-el('syncLocalCopy').onclick=()=>libraryBackup.download(conflict.data)
-el('syncRemoteCopy').onclick=()=>libraryBackup.download(conflict.remote)
-el('syncPush').onclick=()=>{if(confirm('Remplacer la copie GitHub par la copie locale ?'))run('push')}
-el('syncPull').onclick=()=>{if(confirm('Remplacer la copie locale par la copie GitHub ?'))run('pull')}
+el('syncNow').onclick=()=>{if(!busy){conflict=null;return run()}}
+el('syncLocalCopy').onclick=()=>bk.download(conflict.data)
+el('syncRemoteCopy').onclick=()=>bk.download(conflict.remote)
+async function choose28(which){
+ if(!conflict||busy)return
+ const action=which==='pull'?'Garder la version distante':'Garder celle de cet appareil'
+ const text=which==='pull'?'La version de cet appareil sera remplacée.':'La version du dépôt privé sera remplacée.'
+ if(!await ask28(action,text+' Une copie de secours sera conservée.','Confirmer'))return
+ el('syncInfo').scrollIntoView({block:'nearest'})
+ return run(which)
+}
+el('syncPush').onclick=()=>choose28('push')
+el('syncPull').onclick=()=>choose28('pull')
 window.addEventListener('online',()=>run())
 window.addEventListener('focus',()=>run())
 setInterval(()=>{if(!document.hidden)run()},60000)
 state('Synchroniser','Après connexion, les changements sont envoyés automatiquement. Vérification toutes les minutes quand cet onglet est visible.')
 })()
+
+</script><script>
+
+const utf28=new TextEncoder(),txt28=new TextDecoder('utf-8',{fatal:true})
+function crc28(b){
+ let n=-1
+ for(const x of b){n^=x;for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0)}
+ return (n^-1)>>>0
+}
+function zip28(files){
+ let chunks=[],dir=[],offset=0,size=0
+ function header(n){const buf=new Uint8Array(n),dv=new DataView(buf.buffer);return [buf,(i,x)=>dv.setUint16(i,x,true),(i,x)=>dv.setUint32(i,x,true)]}
+ for(const [path,text] of Object.entries(files)){
+  const name=utf28.encode(path),bytes=utf28.encode(text),crc=crc28(bytes)
+  const [a,u,v]=header(30);v(0,0x04034b50);u(4,20);u(6,2048);u(12,33);v(14,crc);v(18,bytes.length);v(22,bytes.length);u(26,name.length)
+  const [b,p,q]=header(46);q(0,0x02014b50);p(4,20);b.set(a.slice(4),6);q(42,offset)
+  chunks.push(a,name,bytes);dir.push(b,name);offset+=30+name.length+bytes.length;size+=46+name.length
+ }
+ const [end,p,q]=header(22);q(0,0x06054b50);p(8,dir.length/2);p(10,dir.length/2);q(12,size);q(16,offset)
+ return new Blob([...chunks,...dir,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+async function unzip28(file){
+ if(file.size>25000000)throw Error('Classeur trop volumineux pour cet import.')
+ const buf=await file.arrayBuffer(),dv=new DataView(buf),bytes=new Uint8Array(buf),u=i=>dv.getUint16(i,true),v=i=>dv.getUint32(i,true)
+ let end=bytes.length-22
+ while(end>=Math.max(0,bytes.length-65558)&&v(end)!==0x06054b50)end--
+ if(end<0||v(end)!==0x06054b50||u(end+10)>3000)throw Error('Classeur illisible.')
+ let pos=v(end+16),total=0
+ const entries=new Map()
+ for(let n=0;n<u(end+10);n++){
+  if(v(pos)!==0x02014b50)throw Error('Archive incomplète.')
+  const name=txt28.decode(bytes.slice(pos+46,pos+46+u(pos+28)))
+  entries.set(name,{p:v(pos+42),len:v(pos+20),size:v(pos+24),method:u(pos+10),crc:v(pos+16)})
+  pos+=46+u(pos+28)+u(pos+30)+u(pos+32)
+ }
+ return async name=>{
+  if(!entries.has(name))return ''
+  const {p,len,size,method,crc}=entries.get(name)
+  if(v(p)!==0x04034b50||![0,8].includes(method)||(total+=size)>30000000)throw Error('Classeur trop volumineux ou protégé.')
+  const at=p+30+u(p+26)+u(p+28);let data=bytes.subarray(at,at+len)
+  if(method===8){
+   const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+   data=new Uint8Array(size);let offset=0
+   for(;;){const {value,done}=await reader.read();if(done)break
+    if(offset+value.length>size){await reader.cancel();throw Error('Taille de feuille incorrecte.')}
+    data.set(value,offset);offset+=value.length
+   }
+   if(offset!==size)throw Error('Feuille incomplète.')
+  }
+  if(data.length!==size||crc28(data)!==crc)throw Error('Le fichier est endommagé.')
+  return txt28.decode(data)
+ }
+}
+const cols28=['ISBN','Titre','Auteur','Éditeur','Collection','Édition','Année de publication','Date d’ajout','Date d’achat','Prix d’achat TTC','Espace','Référence interne']
+const fields28=['isbn','title','author','ed','co','edition','year','added','purchased','priceCents','space','reference']
+const esc28=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function ref28(b){return 'B'+b.id+'-'+crc28(utf28.encode(norm24(b.title)+'|'+(valid(b.isbn)||'')))}
+function workbook28(data){
+ const rows=[cols28,...data.all.filter(real28).map(b=>fields28.map(k=>k==='reference'?ref28(b):k==='space'?spaces28[spaceOf28(b)]:k==='priceCents'?b[k]==null?'':b[k]/100:b[k]??''))]
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const rs=items=>xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([t,d],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+t+'" Target="'+d+'"/>').join('')+'</Relationships>'
+ const files={'[Content_Types].xml':xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+['workbook','worksheets/sheet1','styles'].map((p,i)=>'<Override PartName="/xl/'+p+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+['sheet.main','worksheet','styles'][i]+'+xml"/>').join('')+'</Types>',
+ '_rels/.rels':rs([['officeDocument','xl/workbook.xml']]),
+ 'xl/workbook.xml':xml+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Inventaire" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':rs([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']]),
+ 'xl/styles.xml':xml+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0.00 &quot;€&quot;"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF324E42"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5">'+[0,0,49,164,165].map((n,i)=>'<xf xfId="0" numFmtId="'+n+'" fontId="'+(i===1?1:0)+'" fillId="'+(i===1?2:0)+'" borderId="0" applyNumberFormat="1" applyFill="1" applyFont="1"/>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}
+ const body=rows.map((row,i)=>'<row r="'+(i+1)+'" ht="'+(i?18:26)+'" customHeight="1">'+row.map((raw,j)=>{
+  const at=String.fromCharCode(65+j)+(i+1)
+  if(i&&raw!==''&&(j===9||j===6&&/^\d{4}$/.test(raw)||[7,8].includes(j)&&/^\d{4}-\d\d-\d\d$/.test(raw))){
+   const n=j===9||j===6?Number(raw):Date.parse(raw)/86400000+25569
+   if(Number.isFinite(n))return '<c r="'+at+'" s="'+(j===9?4:j===6?0:3)+'"><v>'+n+'</v></c>'
+  }
+  return '<c r="'+at+'" s="'+(i?j===0?2:0:1)+'" t="inlineStr"><is><t xml:space="preserve">'+esc28(raw)+'</t></is></c>'
+ }).join('')+'</row>').join('')
+ files['xl/worksheets/sheet1.xml']=xml+'<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+[19,55,30,26,22,24,24,17,17,20,20,24].map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"'+(j===11?' hidden="1"':'')+'/>').join('')+'</cols><sheetData>'+body+'</sheetData><autoFilter ref="A1:L'+rows.length+'"/></worksheet>'
+ return zip28(files)
+}
+
+function unescape28(x){return x.replace(/&(amp|quot|apos|lt|gt|#x[\da-f]+|#\d+);/gi,(_,k)=>k[0]==='#'?String.fromCodePoint(k[1]==='x'?parseInt(k.slice(2),16):+k.slice(1)):({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[k])}
+function attr28(s,name){return unescape28(s.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*["\\x27]([^"\\x27]*)["\\x27]'))?.[1]||'')}
+function date28(v,offset){
+ v=String(v).trim()
+ if(/^\d{1,6}(?:\.\d+)?$/.test(v))return new Date((Math.floor(+v)-offset)*86400000).toISOString().slice(0,10)
+ const m=v.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/)
+ if(m)v=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')
+ v=v.replace(/T00:00:00(?:\.000)?Z?$/,'')
+ if(!/^\d{4}-\d\d-\d\d$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw Error('date invalide')
+ return v
+}
+async function rows28(file){
+ const part=await unzip28(file)
+ const clean=x=>x.replace(/<(\/?)[\w.-]+:/g,'<$1').replace(/<!--[\s\S]*?-->/g,'')
+ const book=clean(await part('xl/workbook.xml')),rels=clean(await part('xl/_rels/workbook.xml.rels'))
+ const sheet=book.match(/<sheet\b[^>]*>/)?.[0]||''
+ const rel=[...rels.matchAll(/<Relationship\b[^>]*>/g)].find(([t])=>attr28(t,'Id')===attr28(sheet,'r:id'))?.[0]
+ let dest=attr28(rel||'','Target')||'worksheets/sheet1.xml'
+ dest=dest.replace(/^\/?xl\//,'')
+ if(!/^worksheets\/[\w.-]+\.xml$/.test(dest))throw Error('Première feuille non reconnue.')
+ const rich=x=>[...x.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)].map(m=>unescape28(m[1])).join('')
+ const strings=[...clean(await part('xl/sharedStrings.xml')).matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map(m=>rich(m[1]))
+ const xml=clean(await part('xl/'+dest)),rows=[]
+ for(const m of xml.matchAll(/<row\b([^>]*?)>([\s\S]*?)<\/row>/g)){
+  if(rows.length>=15001)throw Error('Ce classeur dépasse 15 000 lignes.')
+  const row=[],line=+attr28(m[1],'r')||rows.length+1
+  for(const [,attrs,body] of m[2].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+   const col=attr28(attrs,'r').match(/^[A-Z]+/)?.[0]
+   const j=col?[...col].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0)-1:row.length
+   if(j>100)continue
+   const type=attr28(attrs,'t'),v=unescape28((body||'').match(/<v\b[^>]*>([^<]*)<\/v>/)?.[1]||'')
+   if(type==='e'||body&&/<f\b/.test(body)&&!v)throw Error('Valeur non calculée à la ligne '+line+'.')
+   row[j]=type==='s'?strings[+v]??'':type==='inlineStr'?rich(body||''):v
+  }
+  if(row.some(x=>x?.trim()))rows.push({line,row})
+ }
+ const mapping=new Map(cols28.map((v,i)=>[norm24(v),fields28[i]]))
+ for(const [name,key] of Object.entries({'annee':'year','prix d achat':'priceCents','prix achat ttc':'priceCents','prix':'priceCents','auteurs':'author','auteur s':'author','maison d edition':'ed','isbn 13':'isbn','date ajout':'added','date achat':'purchased'}))mapping.set(name,key)
+ const first=rows.findIndex(o=>o.row.some(v=>norm24(v)==='titre'))
+ if(first<0)throw Error('Colonne « Titre » introuvable sur la première feuille.')
+ const keys=rows[first].row.map(k=>mapping.get(norm24(k)))
+ if(new Set(keys.filter(Boolean)).size!==keys.filter(Boolean).length)throw Error('Deux colonnes ont le même intitulé.')
+ const offset=/date1904=["'](?:true|1)["']/.test(book)?24107:25569
+ return rows.slice(first+1).map(({line,row})=>{
+  const record={}
+  try{
+   row.forEach((v,j)=>{
+    let k=keys[j];v=String(v).trim();if(!k||!v)return
+    if(k==='isbn'){if(/^\d+(\.\d+)?e\+?\d+$/i.test(v))v=String(Number(v));v=valid(v);if(!v)throw Error('ISBN invalide')}
+    if(k==='priceCents')v=cents28(v)
+    if(k==='added'||k==='purchased')v=date28(v,offset)
+    if(k==='space'){v=Object.keys(spaces28).find(k=>norm24(spaces28[k])===norm24(v));if(!v)throw Error('espace inconnu')}
+    record[k]=v
+   })
+   if(!record.title)throw Error('titre manquant')
+   return {line,record}
+  }catch(e){return {line,problem:e.message}}
+ })
+}
+function plan28(data,rows){
+ const out=structuredClone(data),byRef=new Map(),byCode=new Map(),byTitle=new Map(),seen=new Set(),changes=[],issues=[]
+ const put=(map,key,b)=>{if(!key)return;if(!map.has(key))map.set(key,[]);map.get(key).push(b)}
+ function index(b){byRef.set(ref28(b),b);put(byCode,valid(b.isbn),b);put(byTitle,norm24(b.title),b)}
+ out.all.filter(real28).forEach(index)
+ for(const {line,record:r,problem} of rows){
+  try{
+   if(problem)throw Error(problem)
+   const byId=r.reference?byRef.get(r.reference):null
+   const codes=byCode.get(r.isbn)||[],titles=byTitle.get(norm24(r.title))||[]
+   if(codes.length>1)throw Error('plusieurs ISBN identiques')
+   if(byId&&codes[0]&&byId!==codes[0])throw Error('ISBN déjà attribué à un autre livre')
+   let b=byId||codes[0]
+   if(!b){
+    const maybe=titles.filter(x=>!r.isbn||!x.isbn||valid(x.isbn)===r.isbn)
+    if(maybe.length>1)throw Error('plusieurs éditions possibles')
+    b=maybe[0]
+    if(b&&r.author&&b.author&&norm24(b.author)!==norm24(r.author)&&!byId)throw Error('titre identique, auteurs différents')
+    if(!b&&r.reference)throw Error('référence modifiée ou supprimée, à vérifier')
+    if(!b&&titles.length&&!r.isbn)throw Error('édition incertaine')
+   }
+   if(b&&seen.has(b.id))throw Error('ligne en double')
+   if(b&&b.isbn&&r.isbn&&valid(b.isbn)!==r.isbn)throw Error('modifie cet ISBN dans la fiche pour vérifier son édition')
+   const {reference,space,...fields}=r
+   if(!b){
+    b={...fields,id:out.all.length}
+    out.all.push(b);out.order.push(b.id)
+    if(space&&space!=='library')transfer28(out,b.id,space)
+    seen.add(b.id);index(b)
+    changes.push({line,title:b.title,newBook:true,detail:[b.author,spaces28[spaceOf28(b)]].filter(Boolean).join(' · ')})
+   }else{
+    seen.add(b.id)
+    const changesHere=[]
+    for(const [key,value] of Object.entries(fields)){
+     if(String(b[key]??'')===String(value)||key==='isbn'&&valid(b.isbn)===value)continue
+     const fmt=x=>x==null||x===''?'—':key==='priceCents'?(x/100).toFixed(2).replace('.',',')+' €':String(x)
+     changesHere.push(cols28[fields28.indexOf(key)]+' · '+fmt(b[key])+' → '+fmt(value))
+     if(key==='isbn'){put(byCode,value,b);delete b.checkedV8}
+     if(key==='title'){put(byTitle,norm24(value),b);b.pending=false}
+     b[key]=value
+    }
+    if(space&&space!==spaceOf28(b)){transfer28(out,b.id,space);changesHere.push('Espace → '+spaces28[space])}
+    if(changesHere.length)changes.push({line,title:b.title,detail:changesHere.join(' / ')})
+   }
+  }catch(e){issues.push({line,detail:e.message,title:r?.title||''})}
+ }
+ return {out,changes,issues}
+}
+
+
+;(()=>{
+ const panel=el('excel28'),file=el('file28'),list=el('check28'),info=el('xlInfo28'),apply=el('apply28'),abort=el('abort28')
+ let token=0,pending=null,base,original
+ function reset(){token++;file.value='';pending=null;list.replaceChildren();info.textContent='';apply.hidden=abort.hidden=true}
+ dismiss24(panel,()=>{if(!areaBusy28)panel.close()})
+ panel.onclose=()=>{if(!panel.open)reset()}
+ el('openExcel28').onclick=()=>{
+  if(moving){msg.textContent='Termine le rangement avant de modifier l’inventaire.';return}
+  reset();el('xlStats28').textContent=Object.entries(spaces28).map(([k,v])=>v+' · '+db.all.filter(b=>real28(b)&&spaceOf28(b)===k).length).join('   /   ')
+  panel.showModal()
+ }
+ el('export28').onclick=()=>{
+  try{
+   const a=document.createElement('a');a.href=URL.createObjectURL(workbook28(db));a.download='Inventaire-'+new Date().toISOString().slice(0,10)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   info.textContent='Téléchargement demandé. Garde ce classeur dans un dossier privé.'
+  }catch{info.textContent='Impossible de préparer le classeur.'}
+ }
+ el('import28').onclick=()=>{reset();file.click()};abort.onclick=reset
+ file.onchange=async()=>{
+  const selected=file.files[0];if(!selected)return
+  const serial=++token;base=source25;original=db
+  info.textContent='Lecture du classeur sur cet appareil…'
+  try{
+   const rows=await rows28(selected)
+   if(serial!==token||!panel.open)return
+   const plan=plan28(db,rows)
+   const {changes,issues}=plan,adds=changes.filter(x=>x.newBook).length
+   info.textContent='Ajouts · '+adds+'   /   Modifications · '+(changes.length-adds)+'   /   Lignes ignorées · '+issues.length
+   for(const x of [...issues,...changes]){
+    const p=line24(list,'p','');line24(p,'strong','Ligne '+x.line+' · '+(x.newBook?'Ajout · ':'')+x.title)
+    line24(p,'small',x.detail)
+   }
+   if(changes.length){pending=plan;apply.hidden=abort.hidden=false}
+   else if(!issues.length)info.textContent='Aucun changement à appliquer.'
+  }catch(e){if(serial===token)info.textContent='Aucun changement. '+e.message}
+ }
+ apply.onclick=async()=>{
+  if(!pending||areaBusy28)return
+  const serial=token;apply.disabled=abort.disabled=el('import28').disabled=true
+  try{
+   if(base!==source25||original!==db)throw Error('La bibliothèque a changé. Relance la lecture.')
+   const n=pending.changes.length
+   await commit28(pending.out,'Avant import Excel',()=>serial===token&&panel.open&&base===source25)
+   panel.close();area28('library');note28('Import terminé · '+n+' fiche'+(n>1?'s':'')+'. Copie précédente dans Sauvegarde.')
+  }catch(e){info.textContent=e.name==='QuotaExceededError'?'Stockage plein. Import annulé.':e.message}
+  finally{apply.disabled=abort.disabled=el('import28').disabled=false}
+ }
+})()
+;(()=>{
+ const p=el('install28'),install=el('installGo28')
+ el('how28').onclick=()=>p.showModal();dismiss24(p,()=>p.close())
+ if(!document.querySelector('link[rel="manifest"]')){
+  el('off28').textContent='Démo autonome. L’installation sera disponible sur le site après publication.'
+  return
+ }
+ let invitation
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();invitation=e;install.hidden=false})
+ install.onclick=async()=>{if(!invitation)return;await invitation.prompt();await invitation.userChoice;invitation=null;install.hidden=true}
+ if(!('serviceWorker' in navigator))return
+ const badge=el('offBadge28')
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
+  badge.textContent='Consultation hors connexion prête'
+  el('off28').textContent='Bibliothèque disponible hors connexion dans ce navigateur.'
+ }).catch(()=>{el('off28').textContent='Préparation incomplète. Reviens en ligne pour réessayer.'})
+})()
+
 </script></html>
